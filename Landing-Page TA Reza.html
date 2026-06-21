@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Analisa Pengaruh Co-firing Batu Bara dan Biomass Sawdust Terhadap Permodelan Siklus Thermal PLTU 400 MW — Tugas Akhir M. Athar Reza Ghani, NRP 2039221089, ITS 2026." />
+<meta name="author" content="M. Athar Reza Ghani" />
+<title>Analisa Pengaruh Co-firing Batu Bara dan Biomass Sawdust Terhadap Permodelan Siklus Thermal PLTU 400 MW — M. Athar Reza Ghani · 2039221089 · ITS 2026</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ==================================================
+   INDUSTRIAL DESIGN SYSTEM
+   ================================================== */
+:root{
+  --bg-900:#05080f;
+  --bg-800:#0a101c;
+  --bg-700:#111827;
+  --bg-600:#1e293b;
+  --bg-500:#334155;
+  --steel-400:#64748b;
+  --steel-300:#94a3b8;
+  --steel-200:#cbd5e1;
+  --text-100:#f8fafc;
+  --text-200:#f1f5f9;
+  --text-300:#e2e8f0;
+  --amber-500:#f59e0b;
+  --amber-400:#fbbf24;
+  --amber-600:#d97706;
+  --blue-500:#3b82f6;
+  --blue-400:#60a5fa;
+  --blue-600:#2563eb;
+  --blue-700:#1d4ed8;
+  --blue-800:#1e40af;
+  --blue-50:#eff6ff;
+  --red-500:#ef4444;
+  --green-500:#22c55e;
+  --green-400:#4ade80;
+  --navy-500:#1e40af;
+  --navy-600:#1e3a8a;
+  --card:rgba(17,24,39,.82);
+  --card-border:rgba(148,163,184,.18);
+  --glow-amber:0 0 20px rgba(245,158,11,.25);
+  --glow-blue:0 0 25px rgba(59,130,246,.22);
+  --radius:2px;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --section-pad:min(7vw,90px) 0;
+  --topbar-h:60px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--bg-900);
+  color:var(--text-200);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--amber-500);color:#000}
+
+.container{width:min(1180px,92%);margin:0 auto;position:relative;z-index:2}
+
+/* ==================================================
+   ACADEMIC TOP BAR (LOGOS + IDENTITY)
+   ================================================== */
+.academic-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:var(--topbar-h);
+  z-index:1001;
+  background:rgba(5,8,15,.92);
+  border-bottom:1px solid rgba(245,158,11,.18);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+.academic-bar__inner{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:120px 1fr 120px;
+  align-items:center;
+  gap:20px;
+}
+
+/* Logo containers */
+.logo-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:48px;
+  padding:4px 10px;
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(148,163,184,.25);
+  border-radius:4px;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.logo-left{justify-self:start}
+.logo-right{justify-self:end}
+
+.logo-img{
+  display:block;
+  max-height:38px;
+  max-width:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+/* Identity text */
+.identity{
+  text-align:center;
+  line-height:1.3;
+}
+.identity__name{
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text-100);
+  letter-spacing:.02em;
+}
+.identity__nrp{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  color:var(--amber-400);
+  margin-top:2px;
+  letter-spacing:.04em;
+}
+.identity__dosen{
+  display:block;
+  font-size:.74rem;
+  color:var(--steel-300);
+  margin-top:3px;
+}
+.identity__dosen strong{
+  color:var(--text-200);
+  font-weight:600;
+}
+
+/* Mobile adjustments */
+@media(max-width:820px){
+  .academic-bar__inner{
+    grid-template-columns:56px 1fr 56px;
+    gap:10px;
+  }
+  .logo-box{height:40px;padding:3px 7px}
+  .logo-img{max-height:30px}
+  .identity__name{font-size:.85rem}
+  .identity__nrp,.identity__dosen{font-size:.62rem}
+}
+
+@media(max-width:420px){
+  .academic-bar__inner{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    gap:6px;
+    justify-items:center;
+  }
+  .logo-left,.logo-right{display:none}
+  .identity__name{font-size:.82rem}
+}
+
+/* ==================================================
+   INDUSTRIAL BACKGROUND SCENE
+   ================================================== */
+.bg-scene{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(30,58,138,.18),transparent 45%),
+    radial-gradient(circle at 80% 10%,rgba(217,119,6,.10),transparent 40%),
+    linear-gradient(180deg,var(--bg-900) 0%,var(--bg-800) 60%,#0c1322 100%);
+  overflow:hidden;
+}
+
+/* Blueprint grid */
+.bg-scene::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);
+}
+
+/* Hazard stripe band */
+.bg-scene::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(45deg,var(--amber-500) 0 12px,#000 12px 24px);
+  opacity:.85;
+  box-shadow:var(--glow-amber);
+}
+
+/* Floating industrial glyphs */
+.bg-glyph{
+  position:absolute;
+  color:var(--steel-400);
+  opacity:.08;
+  animation:float 18s ease-in-out infinite;
+}
+.bg-glyph svg{width:100%;height:100%;filter:drop-shadow(0 0 8px currentColor)}
+.g1{width:90px;left:8%;top:18%;animation-delay:0s}
+.g2{width:70px;left:22%;top:55%;animation-delay:3s;color:var(--amber-500);opacity:.12}
+.g3{width:80px;right:12%;top:22%;animation-delay:6s;color:var(--green-500);opacity:.10}
+.g4{width:110px;right:25%;top:60%;animation-delay:9s;color:var(--steel-400);opacity:.09}
+.g5{width:65px;left:45%;top:75%;animation-delay:12s;color:var(--blue-400);opacity:.10}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-30px) rotate(6deg)}
+}
+
+/* Steam particles */
+.steam{
+  position:absolute;
+  bottom:0;
+  width:120px;
+  height:220px;
+  background:radial-gradient(ellipse at 50% 80%,rgba(203,213,225,.14) 0%,transparent 70%);
+  border-radius:50%;
+  filter:blur(18px);
+  animation:rise 10s ease-in infinite;
+  opacity:0;
+}
+.steam:nth-child(1){left:12%;animation-delay:0s;height:260px}
+.steam:nth-child(2){left:20%;animation-delay:3.5s;height:200px;width:90px}
+.steam:nth-child(3){right:18%;animation-delay:6s;height:280px}
+.steam:nth-child(4){right:28%;animation-delay:2s;height:180px;width:80px}
+
+@keyframes rise{
+  0%{transform:translateY(60px) scaleX(1);opacity:0}
+  20%{opacity:.6}
+  80%{opacity:.25}
+  100%{transform:translateY(-600px) scaleX(2.5);opacity:0}
+}
+
+/* Plant silhouette */
+.bg-scene__plant{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:auto;
+  max-height:45vh;
+  opacity:.55;
+  filter:drop-shadow(0 0 30px rgba(59,130,246,.15));
+}
+
+/* Scan line overlay */
+.scanline{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  background:linear-gradient(rgba(255,255,255,.02) 50%,transparent 50%);
+  background-size:100% 4px;
+  opacity:.35;
+  mix-blend-mode:overlay;
+}
+
+/* ==================================================
+   PROGRESS BAR
+   ================================================== */
+#progress-bar{
+  position:fixed;
+  top:var(--topbar-h);
+  left:0;
+  height:3px;
+  width:0%;
+  background:var(--amber-500);
+  box-shadow:0 0 12px var(--amber-500);
+  z-index:10001;
+  transition:width .05s linear;
+}
+
+/* ==================================================
+   NAVBAR
+   ================================================== */
+.navbar{
+  position:fixed;
+  top:var(--topbar-h);
+  left:0;
+  right:0;
+  z-index:1000;
+  background:rgba(5,8,15,.78);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--card-border);
+  transition:background .3s,box-shadow .3s;
+}
+.navbar.scrolled{
+  background:rgba(5,8,15,.92);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:66px;
+  position:relative;
+}
+
+.nav-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--text-100);
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:.02em;
+}
+.nav-brand small{
+  display:block;
+  font-family:var(--font-mono);
+  color:var(--amber-400);
+  font-size:.65rem;
+  font-weight:500;
+  letter-spacing:.08em;
+  margin-top:2px;
+}
+.logo{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--amber-500),var(--amber-600));
+  border-radius:var(--radius);
+  color:#000;
+  box-shadow:var(--glow-amber);
+  position:relative;
+}
+.logo::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:1px solid var(--amber-500);
+  border-radius:var(--radius);
+  opacity:.5;
+}
+
+.nav-links{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+.nav-links a{
+  text-decoration:none;
+  color:var(--steel-200);
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  padding:8px 12px;
+  border-radius:var(--radius);
+  transition:.25s;
+  position:relative;
+}
+.nav-links a:hover,
+.nav-links a.active{
+  color:var(--amber-400);
+  background:rgba(245,158,11,.08);
+}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  padding:8px;
+}
+.nav-toggle span{
+  width:26px;
+  height:2px;
+  background:var(--text-100);
+  border-radius:2px;
+  transition:.3s;
+}
+
+/* ==================================================
+   HERO
+   ================================================== */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(120px + var(--topbar-h)) 0 100px;
+  overflow:hidden;
+}
+
+.hero__grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse at 50% 50%,#000 0%,transparent 75%);
+}
+
+.hero__orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.45;
+  animation:pulse 6s ease-in-out infinite;
+}
+.hero__orb.a{width:420px;height:420px;background:var(--amber-500);top:10%;left:-5%;animation-delay:0s}
+.hero__orb.b{width:320px;height:320px;background:var(--blue-500);top:20%;right:5%;animation-delay:2s}
+.hero__orb.c{width:260px;height:260px;background:var(--green-500);bottom:15%;left:30%;animation-delay:4s}
+
+@keyframes pulse{
+  0%,100%{opacity:.3;transform:scale(1)}
+  50%{opacity:.55;transform:scale(1.15)}
+}
+
+.hero__tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--amber-400);
+  border:1px solid rgba(245,158,11,.35);
+  padding:8px 14px;
+  background:rgba(245,158,11,.08);
+  border-radius:var(--radius);
+  margin-bottom:26px;
+}
+.hero__tag svg{width:16px;height:16px}
+
+.hero h1{
+  font-size:clamp(2.2rem,5.5vw,4.2rem);
+  line-height:1.1;
+  font-weight:800;
+  margin:0 0 24px;
+  letter-spacing:-.02em;
+  color:var(--text-100);
+}
+.hero h1 .glow{
+  color:var(--amber-400);
+  text-shadow:0 0 35px rgba(245,158,11,.35);
+  background:linear-gradient(90deg,var(--amber-400),var(--amber-500),#fff,var(--amber-400));
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shine 4s linear infinite;
+}
+
+@keyframes shine{to{background-position:200% center}}
+
+.hero__sub{
+  font-size:clamp(1.05rem,1.7vw,1.25rem);
+  color:var(--steel-300);
+  max-width:720px;
+  margin-bottom:28px;
+}
+
+.hero__meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin-bottom:34px;
+  font-size:.9rem;
+  color:var(--steel-200);
+}
+.hero__meta span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.hero__meta svg{width:18px;height:18px;color:var(--amber-400)}
+
+.hero__cta{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:var(--radius);
+  font-weight:700;
+  font-size:.92rem;
+  letter-spacing:.02em;
+  text-decoration:none;
+  transition:.25s;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.btn svg{width:18px;height:18px}
+.btn--primary{
+  background:linear-gradient(135deg,var(--amber-500),var(--amber-600));
+  color:#000;
+  border-color:var(--amber-500);
+  box-shadow:var(--glow-amber);
+}
+.btn--primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(245,158,11,.4);
+}
+.btn--ghost{
+  color:var(--text-200);
+  border:1.5px solid var(--steel-400);
+  background:rgba(15,23,42,.5);
+}
+.btn--ghost:hover{
+  border-color:var(--amber-400);
+  color:var(--amber-400);
+  background:rgba(245,158,11,.08);
+}
+
+.scroll-hint{
+  position:absolute;
+  bottom:32px;
+  left:50%;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:center;
+  color:var(--steel-400);
+}
+.mouse{
+  width:24px;height:38px;
+  border:2px solid currentColor;
+  border-radius:14px;
+  display:grid;
+  place-items:start center;
+  padding-top:8px;
+}
+.wheel{
+  width:4px;height:8px;
+  background:var(--amber-500);
+  border-radius:2px;
+  animation:wheel 1.5s ease-in-out infinite;
+}
+@keyframes wheel{
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(12px)}
+}
+
+/* ==================================================
+   SECTIONS
+   ================================================== */
+.section{
+  position:relative;
+  padding:var(--section-pad);
+  z-index:2;
+}
+.section--alt{
+  background:linear-gradient(180deg,rgba(5,8,15,0),rgba(10,16,28,.6),rgba(5,8,15,0));
+  border-top:1px solid var(--card-border);
+  border-bottom:1px solid var(--card-border);
+}
+
+.section-head{
+  margin-bottom:48px;
+}
+.section-head.center{text-align:center}
+.section-head .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--amber-400);
+  margin-bottom:14px;
+}
+.dot{
+  width:8px;height:8px;
+  background:var(--amber-500);
+  border-radius:50%;
+  box-shadow:0 0 10px var(--amber-500);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.section-title{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;
+  margin:0 0 16px;
+  color:var(--text-100);
+  letter-spacing:-.01em;
+}
+.section-title .accent{
+  color:var(--amber-400);
+  text-shadow:0 0 25px rgba(245,158,11,.25);
+}
+.section-lead{
+  color:var(--steel-300);
+  font-size:1.08rem;
+  max-width:720px;
+  margin:0 auto;
+}
+
+/* Section industrial corner marks */
+.section::before,
+.section::after{
+  content:"";
+  position:absolute;
+  width:40px;height:40px;
+  border:2px solid rgba(245,158,11,.12);
+  z-index:0;
+}
+.section::before{top:24px;left:24px;border-right:0;border-bottom:0}
+.section::after{bottom:24px;right:24px;border-left:0;border-top:0}
+
+/* ==================================================
+   CARDS
+   ================================================== */
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:28px;
+  backdrop-filter:blur(10px);
+  transition:.3s;
+  overflow:hidden;
+  z-index:1;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--amber-500),var(--blue-500),transparent);
+  opacity:.7;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(245,158,11,.03),transparent 50%);
+  pointer-events:none;
+}
+.card--hover:hover{
+  transform:translateY(-6px);
+  border-color:rgba(245,158,11,.35);
+  box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 25px rgba(245,158,11,.08);
+}
+.card h3{
+  margin:0 0 12px;
+  font-size:1.25rem;
+  color:var(--text-100);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.card p{color:var(--steel-300);margin:0}
+.card p+p{margin-top:12px}
+.card__icon{
+  width:52px;height:52px;
+  display:grid;place-items:center;
+  background:rgba(59,130,246,.10);
+  border:1px solid rgba(59,130,246,.25);
+  border-radius:var(--radius);
+  color:var(--blue-400);
+  margin-bottom:18px;
+}
+.card__icon svg{width:26px;height:26px}
+.card__icon--fire{background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.25);color:var(--amber-400)}
+.card__icon--green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.25);color:var(--green-400)}
+.card__icon--navy{background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.25);color:var(--blue-400)}
+.card.center{text-align:center}
+
+.badge-num{
+  position:absolute;
+  top:12px;right:14px;
+  font-family:var(--font-mono);
+  font-size:2.2rem;
+  font-weight:800;
+  color:rgba(245,158,11,.18);
+  line-height:1;
+}
+
+.numbered{padding-top:34px}
+
+.pill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.74rem;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:20px;
+  background:rgba(100,116,139,.12);
+  border:1px solid rgba(100,116,139,.25);
+  color:var(--steel-200);
+}
+.pill svg{width:14px;height:14px}
+.pill--green{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.10);color:var(--green-400)}
+.pill--fire{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.10);color:var(--amber-400)}
+.pill--navy{border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.10);color:var(--blue-400)}
+
+.prose{color:var(--steel-300);font-size:1.02rem}
+.prose strong{color:var(--text-100)}
+.prose ul{list-style:none;padding:0;margin:12px 0 0}
+.prose li{
+  position:relative;
+  padding-left:18px;
+  margin-bottom:8px;
+}
+.prose li::before{
+  content:"▸";
+  position:absolute;
+  left:0;
+  color:var(--amber-500);
+}
+
+/* ==================================================
+   GRID / LAYOUT
+   ================================================== */
+.grid{
+  display:grid;
+  gap:22px;
+}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:920px){.grid-4,.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:34px;
+  align-items:center;
+}
+.split--reverse{direction:rtl}
+.split--reverse>*{direction:ltr}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+
+/* ==================================================
+   STATS & GAUGES
+   ================================================== */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:18px;
+  margin-bottom:40px;
+}
+@media(max-width:980px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.stats-grid{grid-template-columns:1fr}}
+
+.stat{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:24px;
+  text-align:center;
+  overflow:hidden;
+  transition:.3s;
+}
+.stat:hover{border-color:rgba(245,158,11,.3)}
+.stat::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:var(--amber-500);
+  box-shadow:0 0 10px currentColor;
+}
+.stat--green::before{background:var(--green-500)}
+.stat--navy::before{background:var(--blue-500)}
+.stat__num{
+  font-family:var(--font-mono);
+  font-size:2.1rem;
+  font-weight:800;
+  color:var(--text-100);
+  line-height:1.2;
+  margin-bottom:8px;
+}
+.stat__num .unit{
+  font-size:1.1rem;
+  color:var(--amber-400);
+  margin-left:2px;
+}
+.stat__label{
+  font-size:.82rem;
+  color:var(--steel-300);
+  line-height:1.4;
+}
+
+/* Circular gauge */
+.gauge{
+  position:relative;
+  width:110px;
+  height:110px;
+  margin:0 auto 14px;
+}
+.gauge svg{
+  transform:rotate(-90deg);
+  width:100%;height:100%;
+}
+.gauge__track{fill:none;stroke:rgba(148,163,184,.15);stroke-width:8}
+.gauge__fill{
+  fill:none;
+  stroke:var(--amber-500);
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-dasharray:283;
+  stroke-dashoffset:283;
+  transition:stroke-dashoffset 1.5s ease-out;
+  filter:drop-shadow(0 0 6px currentColor);
+}
+.gauge__value{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-family:var(--font-mono);
+  font-size:1.4rem;
+  font-weight:800;
+  color:var(--text-100);
+}
+
+/* ==================================================
+   TABLES
+   ================================================== */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  background:var(--card);
+  backdrop-filter:blur(8px);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+}
+th{
+  background:rgba(245,158,11,.08);
+  color:var(--amber-400);
+  font-family:var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:.72rem;
+  padding:14px 16px;
+  text-align:left;
+  border-bottom:1px solid var(--card-border);
+}
+td{
+  padding:14px 16px;
+  color:var(--steel-200);
+  border-bottom:1px solid var(--card-border);
+}
+tr:hover td{background:rgba(59,130,246,.05)}
+.hi{color:var(--amber-400);font-weight:700}
+
+/* ==================================================
+   CHARTS
+   ================================================== */
+.chart-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:22px;
+  backdrop-filter:blur(10px);
+}
+.chart-card h3{
+  margin:0 0 6px;
+  font-size:1.15rem;
+  color:var(--text-100);
+}
+.chart-card .sub{
+  font-size:.78rem;
+  color:var(--steel-400);
+  margin:0 0 18px;
+  font-family:var(--font-mono);
+}
+.chart-wrap{
+  position:relative;
+  height:300px;
+  width:100%;
+}
+.chart-wrap canvas{width:100%!important;height:100%!important}
+
+/* ==================================================
+   T-S DIAGRAM
+   ================================================== */
+.ts-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.ts-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border:1px solid var(--card-border);
+  background:var(--card);
+  color:var(--steel-200);
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  letter-spacing:.04em;
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:.25s;
+}
+.ts-btn:hover{border-color:var(--amber-400);color:var(--text-100)}
+.ts-btn.is-active{
+  background:var(--c,var(--amber-500));
+  color:#000;
+  border-color:var(--c,var(--amber-500));
+  box-shadow:0 0 18px color-mix(in srgb,var(--c,var(--amber-500)) 40%,transparent);
+}
+.ts-btn--overlay{
+  background:linear-gradient(90deg,rgba(59,130,246,.2),rgba(34,197,94,.2),rgba(245,158,11,.2),rgba(239,68,68,.2));
+  border-color:var(--steel-400);
+  color:var(--text-100);
+}
+
+.ts-main{min-height:520px}
+.ts-wrap{height:420px}
+
+.ts-thumbs{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+.ts-thumb{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  padding:8px 14px;
+  border-radius:var(--radius);
+  color:var(--steel-300);
+  font-size:.78rem;
+  cursor:pointer;
+  transition:.25s;
+}
+.ts-thumb .sw{width:14px;height:14px;border-radius:50%}
+.ts-thumb:hover{border-color:var(--amber-400)}
+.ts-thumb.is-active{
+  border-color:var(--steel-200);
+  color:var(--text-100);
+}
+
+/* ==================================================
+   PROCESS FLOW
+   ================================================== */
+.flow{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:16px;
+  position:relative;
+}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.flow{grid-template-columns:1fr}}
+
+.flow__step{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:22px;
+  text-align:center;
+  transition:.3s;
+}
+.flow__step:hover{
+  border-color:var(--amber-400);
+  transform:translateY(-4px);
+}
+.flow__step .n{
+  display:grid;
+  place-items:center;
+  width:34px;height:34px;
+  background:var(--amber-500);
+  color:#000;
+  font-family:var(--font-mono);
+  font-weight:800;
+  font-size:.85rem;
+  border-radius:50%;
+  margin:0 auto 14px;
+  box-shadow:0 0 12px var(--amber-500);
+}
+.flow__step .ic{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  margin:0 auto 14px;
+  color:var(--blue-400);
+  background:rgba(59,130,246,.08);
+  border:1px solid rgba(59,130,246,.2);
+  border-radius:var(--radius);
+}
+.flow__step .ic svg{width:24px;height:24px}
+.flow__step h4{
+  margin:0 0 8px;
+  font-size:1rem;
+  color:var(--text-100);
+}
+.flow__step p{
+  font-size:.82rem;
+  color:var(--steel-400);
+  margin:0;
+}
+
+/* Pipeline connector */
+.flow__step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top:36px;
+  right:-18px;
+  width:18px;
+  height:3px;
+  background:linear-gradient(90deg,var(--amber-500),transparent);
+  opacity:.5;
+}
+@media(max-width:1100px){
+  .flow__step:nth-child(3)::after{display:none}
+  .flow__step:nth-child(6)::after{display:none}
+}
+@media(max-width:640px){
+  .flow__step:nth-child(2n)::after{display:none}
+  .flow__step:nth-child(1)::after,
+  .flow__step:nth-child(3)::after,
+  .flow__step:nth-child(5)::after{display:block}
+}
+
+/* ==================================================
+   ICON LIST
+   ================================================== */
+.icon-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:18px;
+}
+.icon-list li{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:18px;
+  align-items:start;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:22px;
+  transition:.3s;
+}
+.icon-list li:hover{
+  border-color:rgba(245,158,11,.3);
+  transform:translateX(6px);
+}
+.li-ic{
+  width:48px;height:48px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(245,158,11,.10);
+  border:1px solid rgba(245,158,11,.25);
+  color:var(--amber-400);
+  flex-shrink:0;
+}
+.li-ic.green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.25);color:var(--green-400)}
+.li-ic.navy{background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.25);color:var(--blue-400)}
+.li-ic.fire{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.25);color:var(--red-500)}
+.li-ic svg{width:24px;height:24px}
+.icon-list h4{
+  margin:0 0 6px;
+  font-size:1.1rem;
+  color:var(--text-100);
+}
+.icon-list p{margin:0;color:var(--steel-300);font-size:.95rem}
+
+/* ==================================================
+   RECOMMENDATION
+   ================================================== */
+.reco{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.reco::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:4px;
+  background:var(--green-500);
+  box-shadow:0 0 15px var(--green-500);
+}
+.reco__badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--green-400);
+  background:rgba(34,197,94,.10);
+  border:1px solid rgba(34,197,94,.25);
+  padding:6px 12px;
+  border-radius:20px;
+  margin-bottom:18px;
+}
+.reco h3{
+  font-size:4rem;
+  font-weight:800;
+  color:var(--text-100);
+  margin:0;
+  line-height:1;
+  text-shadow:0 0 30px rgba(34,197,94,.3);
+}
+.reco h3 span{
+  font-size:1.2rem;
+  color:var(--steel-300);
+  display:block;
+  margin-top:8px;
+  font-weight:500;
+}
+.reco p{font-size:1.05rem;color:var(--steel-300);margin:16px 0 22px}
+
+.score-row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.score-chip{
+  background:rgba(15,23,42,.8);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:12px 18px;
+  min-width:110px;
+  text-align:center;
+}
+.score-chip .r{
+  font-size:.72rem;
+  color:var(--steel-400);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:4px;
+}
+.score-chip .v{
+  font-family:var(--font-mono);
+  font-size:1.6rem;
+  font-weight:800;
+  color:var(--text-100);
+}
+.score-chip.win{
+  background:rgba(34,197,94,.12);
+  border-color:var(--green-500);
+  box-shadow:0 0 18px rgba(34,197,94,.15);
+}
+.score-chip.win .v{color:var(--green-400)}
+
+/* ==================================================
+   FIGURE / IMAGE
+   ================================================== */
+.figure{
+  margin:0;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:18px;
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+  cursor:zoom-in;
+}
+.figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:var(--radius);
+  background:#fff;
+}
+.figure figcaption{
+  font-size:.8rem;
+  color:var(--steel-400);
+  margin-top:10px;
+  text-align:center;
+  font-family:var(--font-mono);
+}
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+.footer{
+  position:relative;
+  padding:70px 0 40px;
+  background:linear-gradient(180deg,transparent,var(--bg-900));
+  border-top:1px solid var(--card-border);
+  text-align:center;
+  z-index:2;
+}
+.footer::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(45deg,var(--amber-500) 0 12px,#000 12px 24px);
+  opacity:.85;
+}
+.footer .thanks{
+  font-size:1.6rem;
+  font-weight:800;
+  color:var(--text-100);
+  margin-bottom:10px;
+}
+.footer .who{
+  font-weight:700;
+  color:var(--amber-400);
+  margin-top:24px;
+}
+.footer .small{
+  font-size:.75rem;
+  color:var(--steel-400);
+  font-family:var(--font-mono);
+  margin-top:8px;
+}
+
+/* ==================================================
+   SCROLL TO TOP
+   ================================================== */
+#to-top{
+  position:fixed;
+  bottom:26px;
+  right:26px;
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--bg-700);
+  border:1px solid var(--card-border);
+  color:var(--amber-400);
+  display:grid;place-items:center;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.3s;
+  z-index:998;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+#to-top.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+#to-top:hover{
+  background:var(--amber-500);
+  color:#000;
+  border-color:var(--amber-500);
+  box-shadow:var(--glow-amber);
+}
+#to-top svg{width:22px;height:22px}
+
+/* ==================================================
+   LIGHTBOX
+   ================================================== */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:10002;
+  background:rgba(5,8,15,.95);
+  display:grid;
+  place-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  padding:40px;
+}
+.lightbox.open{
+  opacity:1;
+  pointer-events:all;
+}
+.lightbox img{
+  max-width:90vw;
+  max-height:80vh;
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.lb-close{
+  position:absolute;
+  top:24px;right:24px;
+  width:44px;height:44px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:50%;
+  color:var(--text-100);
+  display:grid;place-items:center;
+  cursor:pointer;
+  transition:.25s;
+}
+.lb-close:hover{
+  background:var(--red-500);
+  border-color:var(--red-500);
+}
+.lb-close svg{width:22px;height:22px}
+.lb-cap{
+  position:absolute;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--steel-300);
+  font-family:var(--font-mono);
+  font-size:.85rem;
+  text-align:center;
+}
+
+/* ==================================================
+   REVEAL ANIMATION
+   ================================================== */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+[data-reveal].is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ==================================================
+   NEW SECTIONS: BLUE-WHITE PROFESSIONAL THEME
+   ================================================== */
+.section-bluewhite{
+  background:
+    linear-gradient(180deg, rgba(30,58,138,0.08) 0%, rgba(15,23,42,0.4) 50%, rgba(30,58,138,0.08) 100%);
+  border-top:1px solid rgba(59,130,246,0.2);
+  border-bottom:1px solid rgba(59,130,246,0.2);
+}
+.section-bluewhite .section-title,
+.section-bluewhite .section-head p,
+.section-bluewhite h2,
+.section-bluewhite h3{
+  color:var(--text-100);
+}
+.section-bluewhite .card{
+  background:rgba(255,255,255,0.96);
+  border-color:#cbd5e1;
+  color:#0f172a;
+}
+.section-bluewhite .card::before{
+  background:linear-gradient(90deg, #2563eb, #3b82f6, transparent);
+}
+.section-bluewhite .card h3{
+  color:#1e40af;
+}
+.section-bluewhite .card p,
+.section-bluewhite .card li{
+  color:#334155;
+}
+.section-bluewhite .prose li::before{
+  color:#2563eb;
+}
+
+/* Main highlighted section */
+.main-section{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(30,58,138,0.18), transparent 50%),
+    linear-gradient(180deg, rgba(5,8,15,0.95) 0%, rgba(15,23,42,0.98) 100%);
+  border-top:2px solid var(--blue-500);
+  border-bottom:2px solid var(--blue-500);
+  box-shadow:0 0 60px rgba(59,130,246,0.1);
+}
+
+/* Fuel analysis tables */
+.table-group-title{
+  background:linear-gradient(90deg, rgba(30,58,138,0.9), rgba(37,99,235,0.7));
+  color:#fff;
+  margin:0;
+  padding:14px 16px;
+  font-size:0.95rem;
+  font-weight:700;
+  border-bottom:1px solid var(--card-border);
+}
+.total-row td{
+  background:rgba(59,130,246,0.1);
+  color:var(--text-100);
+  font-weight:700;
+}
+
+/* Parameter matrix table */
+.parameter-table th{
+  background:rgba(30,58,138,0.85);
+  color:#fff;
+  text-align:center;
+  font-size:0.72rem;
+  border-right:1px solid rgba(255,255,255,0.1);
+}
+.parameter-table th:last-child{border-right:0}
+.parameter-table td{
+  text-align:center;
+  font-size:0.88rem;
+  border-right:1px solid var(--card-border);
+}
+.parameter-table td:last-child{border-right:0}
+.parameter-table td:first-child{
+  text-align:left;
+  font-weight:600;
+  color:var(--text-100);
+}
+.parameter-table td.value-highlight{
+  background:rgba(254,240,138,0.18);
+  color:var(--text-100);
+  font-weight:700;
+  border:1px solid rgba(245,158,11,0.25);
+}
+.parameter-table tr:hover td.value-highlight{
+  background:rgba(254,240,138,0.3);
+}
+.parameter-table tr:nth-child(odd) td{
+  background:rgba(15,23,42,0.45);
+}
+.parameter-table tr:nth-child(odd) td.value-highlight{
+  background:rgba(254,240,138,0.14);
+}
+
+/* Flow diagram */
+.flow-diagram{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  position:relative;
+  max-width:980px;
+  margin:0 auto;
+}
+.flow-diagram::before{
+  content:"";
+  position:absolute;
+  top:50px;
+  bottom:50px;
+  left:50%;
+  width:3px;
+  background:linear-gradient(to bottom, #3b82f6, #60a5fa, #3b82f6);
+  transform:translateX(-50%);
+  z-index:0;
+  opacity:0.6;
+}
+.flow-node{
+  position:relative;
+  z-index:1;
+  padding:14px 34px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:0.95rem;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+.flow-node--start{
+  background:linear-gradient(135deg, #3b82f6, #1e40af);
+  color:#fff;
+}
+.flow-node--end{
+  background:linear-gradient(135deg, #22c55e, #166534);
+  color:#fff;
+}
+.flow-arrow{
+  width:2px;
+  height:38px;
+  background:linear-gradient(to bottom, #60a5fa, #3b82f6);
+  margin:4px 0;
+  position:relative;
+  z-index:1;
+}
+.flow-arrow::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:6px solid transparent;
+  border-right:6px solid transparent;
+  border-top:8px solid #3b82f6;
+}
+.flow-row{
+  width:100%;
+  max-width:720px;
+  position:relative;
+  z-index:1;
+  margin:8px 0;
+}
+.flow-card{
+  background:rgba(255,255,255,0.96);
+  border:2px solid #3b82f6;
+  border-radius:8px;
+  padding:22px;
+  color:#1e3a8a;
+  font-weight:600;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+.flow-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(59,130,246,0.2);
+}
+.flow-row--branch{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  max-width:900px;
+}
+.flow-card--branch{
+  background:linear-gradient(180deg, #fff 0%, #eff6ff 100%);
+  border-color:#2563eb;
+  padding:18px 14px;
+  font-size:0.9rem;
+}
+.flow-card--branch strong{
+  display:block;
+  font-size:1.25rem;
+  color:#1e40af;
+  margin-bottom:6px;
+}
+.flow-card--branch .ratio{
+  font-size:0.8rem;
+  color:#475569;
+  font-weight:500;
+}
+.iteration-box{
+  text-align:left;
+}
+.iteration-box p{
+  margin:0 0 8px;
+  color:#1e3a8a;
+  font-size:0.92rem;
+}
+.iteration-box p strong{
+  color:#1e40af;
+}
+.decision{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:16px;
+  gap:12px;
+}
+.decision-diamond{
+  width:110px;
+  height:110px;
+  transform:rotate(45deg);
+  background:linear-gradient(135deg, #fef3c7, #fde68a);
+  border:2px solid #f59e0b;
+  display:grid;
+  place-items:center;
+  margin:8px 0;
+  box-shadow:0 4px 15px rgba(245,158,11,0.25);
+}
+.decision-diamond span{
+  transform:rotate(-45deg);
+  text-align:center;
+  font-size:0.75rem;
+  color:#92400e;
+  font-weight:700;
+  line-height:1.3;
+}
+.decision-paths{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  width:100%;
+  margin-top:8px;
+}
+.path-no, .path-yes{
+  padding:10px 14px;
+  border-radius:6px;
+  font-size:0.8rem;
+  font-weight:700;
+  text-align:center;
+}
+.path-no{
+  background:#fee2e2;
+  color:#991b1b;
+  border:1px solid #ef4444;
+}
+.path-yes{
+  background:#dcfce7;
+  color:#166534;
+  border:1px solid #22c55e;
+}
+@media(max-width:640px){
+  .flow-row--branch{grid-template-columns:1fr}
+  .decision-paths{grid-template-columns:1fr}
+  .flow-diagram::before{display:none}
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+@media(max-width:820px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:fixed;
+    top:calc(var(--topbar-h) + 66px);
+    left:0;right:0;
+    flex-direction:column;
+    background:rgba(5,8,15,.98);
+    border-bottom:1px solid var(--card-border);
+    padding:16px;
+    gap:6px;
+    transform:translateY(-150%);
+    transition:transform .35s ease;
+    align-items:stretch;
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{width:100%;text-align:left}
+  .hero{padding:calc(100px + var(--topbar-h)) 0 80px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Industrial scanline -->
+<div class="scanline" aria-hidden="true"></div>
+
+<!-- Background scene -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="steam"></div>
+  <div class="steam"></div>
+  <div class="steam"></div>
+  <div class="steam"></div>
+  <span class="bg-glyph g1"><svg viewBox="0 0 24 24"><path d="M5 13l3-6 5 2 4-3 4 6-3 7-8 1-6-3z"/></svg></span>
+  <span class="bg-glyph g2"><svg viewBox="0 0 24 24"><path d="M12 2s4 4 4 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8c0-2 1-3 1-3s-1 4 2 4c2 0 2-3 1-5 .8.6 4 3.2 4 7a6 6 0 1 1-12 0c0-5 6-10 6-11z"/></svg></span>
+  <span class="bg-glyph g3"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8a7 7 0 0 1-7 7zM5 22c0-6 3-9 7-11"/></svg></span>
+  <span class="bg-glyph g4"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a8.9 8.9 0 0 0-.2-1.8l2-1.6-2-3.4-2.4 1a9 9 0 0 0-3-1.8L15 2H9l-.4 2.6a9 9 0 0 0-3 1.8l-2.4-1-2 3.4 2 1.6A8.9 8.9 0 0 0 3 12c0 .6.1 1.2.2 1.8l-2 1.6 2 3.4 2.4-1a9 9 0 0 0 3 1.8L9 22h6l.4-2.6a9 9 0 0 0 3-1.8l2.4 1 2-3.4-2-1.6c.1-.6.2-1.2.2-1.8z"/></svg></span>
+  <span class="bg-glyph g5"><svg viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg></span>
+
+  <div class="bg-scene__plant">
+    <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" fill="none">
+      <defs>
+        <linearGradient id="plantFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3B82F6" stop-opacity="0.20"/>
+          <stop offset="1" stop-color="#1E40AF" stop-opacity="0.40"/>
+        </linearGradient>
+        <linearGradient id="smokeFill" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#94A3B8" stop-opacity="0.15"/>
+          <stop offset="1" stop-color="#94A3B8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#smokeFill)">
+        <ellipse cx="250" cy="120" rx="70" ry="95"/>
+        <ellipse cx="300" cy="70"  rx="55" ry="70"/>
+        <ellipse cx="1180" cy="150" rx="60" ry="80"/>
+      </g>
+      <g fill="url(#plantFill)">
+        <path d="M210 460 L210 200 Q215 165 245 160 Q275 165 280 200 L280 460 Z"/>
+        <rect x="205" y="150" width="80" height="18" rx="4"/>
+        <rect x="330" y="40" width="34" height="420" rx="4"/>
+        <rect x="324" y="34" width="46" height="16" rx="3"/>
+        <path d="M430 460 L430 250 L620 250 L620 200 L820 200 L820 460 Z"/>
+        <path d="M430 250 L470 220 L470 250 Z M490 250 L530 220 L530 250 Z M550 250 L590 220 L590 250 Z"/>
+        <rect x="860" y="330" width="240" height="90" rx="44"/>
+        <circle cx="900" cy="375" r="26" fill="#1E40AF" fill-opacity="0.5"/>
+        <path d="M1230 460 L1245 200 L1260 460 Z"/>
+        <rect x="1205" y="240" width="80" height="10" rx="3"/>
+        <rect x="1212" y="290" width="66" height="9" rx="3"/>
+        <path d="M40 460 Q110 360 190 460 Z"/>
+        <path d="M1300 460 Q1360 400 1430 460 Z"/>
+      </g>
+      <path d="M0 250 Q360 300 720 240 T1440 250" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Reading progress -->
+<div id="progress-bar" role="progressbar" aria-label="Progres baca halaman"></div>
+
+<!-- ============ ACADEMIC TOP BAR (LOGOS + IDENTITY) ============ -->
+<div class="academic-bar" aria-label="Identitas mahasiswa dan dosen pembimbing">
+  <div class="academic-bar__inner">
+    <!-- Logo kiri (ITS) -->
+    <div class="logo-left">
+      <div class="logo-box">
+        <img src="logo-its-biru-transparan.png" alt="Logo ITS" class="logo-img" onerror="imgFallback(this)" />
+      </div>
+    </div>
+
+    <!-- Identitas tengah -->
+    <div class="identity">
+      <div class="identity__name">M. Athar Reza Ghani</div>
+      <div class="identity__nrp">NRP: 2039221089</div>
+      <div class="identity__dosen">
+        Dosen Pembimbing: <strong>Dimitra Meidina Kusnadi, S.T., M.T.</strong>
+      </div>
+    </div>
+
+    <!-- Logo kanan (MIL) -->
+    <div class="logo-right">
+      <div class="logo-box">
+        <img src="cropped-DTMI-tumb.png" alt="Logo MIL" class="logo-img" onerror="imgFallback(this)" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar" aria-label="Navigasi utama">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s-1 4 2 4c2 0 2-3 1-5 .8.6 4 3.2 4 7a6 6 0 1 1-12 0c0-5 6-10 6-11z"/></svg>
+      </span>
+      <span>Co-Firing TA<small>SteamPRO · PLTU Paiton</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#abstrak">Ringkasan</a>
+      <a href="#latar">Latar</a>
+      <a href="#teori">Teori</a>
+      <a href="#dasar-teori">SteamPro</a>
+      <a href="#ultimate">Ultimate</a>
+      <a href="#proximate">Proximate</a>
+      <a href="#metode">Metode</a>
+      <a href="#alur">Alur</a>
+      <a href="#objek">Objek</a>
+      <a href="#bahan-bakar">BB</a>
+      <a href="#variasi">Variasi</a>
+      <a href="#hasil-boiler">Hasil</a>
+      <a href="#ts">Diagram T-s</a>
+      <a href="#optimal">Optimal</a>
+      <a href="#kesimpulan">Kesimpulan</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ 1. HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <span class="hero__orb a" aria-hidden="true"></span>
+  <span class="hero__orb b" aria-hidden="true"></span>
+  <span class="hero__orb c" aria-hidden="true"></span>
+  <div class="container">
+    <span class="hero__tag" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6m0 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 8v6"/><path d="M5 12H2m20 0h-3"/></svg>
+      Tugas Akhir · D4 Teknologi Rekayasa Konversi Energi · ITS 2026
+    </span>
+    <h1 data-reveal data-delay="1">Analisa Pengaruh Co-firing Batu Bara dan Biomass <span class="glow">Sawdust</span> Terhadap Permodelan Siklus Thermal PLTU 400 MW</h1>
+    <p class="hero__sub" data-reveal data-delay="2">Simulasi Termodinamika SteamPRO 21.0 — menakar keseimbangan efisiensi, emisi, dan kelayakan operasi menuju <strong style="color:#fbbf24">Net Zero Emission 2060</strong>.</p>
+    <div class="hero__meta" data-reveal data-delay="2">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg> M. Athar Reza Ghani · 2039221089</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/></svg> DTMI – TRKE, Institut Teknologi Sepuluh Nopember</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 2026</span>
+    </div>
+    <div class="hero__cta" data-reveal data-delay="3">
+      <a href="#abstrak" class="btn btn--primary">Jelajahi Penelitian
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <a href="#optimal" class="btn btn--ghost">Lihat Rasio Optimal</a>
+    </div>
+  </div>
+  <a href="#abstrak" class="scroll-hint" aria-label="Gulir ke bawah"><span class="mouse"><span class="wheel"></span></span></a>
+</header>
+
+<main>
+
+<!-- ============ 2. RINGKASAN EKSEKUTIF ============ -->
+<section class="section" id="abstrak">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Ringkasan Eksekutif</span>
+      <h2 class="section-title" data-reveal data-delay="1">Hasil Kunci dalam <span class="accent">Sekilas</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Co-firing sawdust pada PLTU 400 MW menurunkan emisi CO₂ secara signifikan dengan dampak minimal terhadap efisiensi siklus termal.</p>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:40px">
+      <div class="stat" data-reveal>
+        <div class="gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="gauge__track" cx="50" cy="50" r="45"/>
+            <circle class="gauge__fill" data-target="5.72" cx="50" cy="50" r="45"/>
+          </svg>
+          <div class="gauge__value"><span class="stat__num" data-count="5.72" data-dec="2">0</span></div>
+        </div>
+        <div class="stat__label">Reduksi emisi CO₂ pada rasio 7%</div>
+      </div>
+      <div class="stat stat--green" data-reveal data-delay="1">
+        <div class="gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="gauge__track" cx="50" cy="50" r="45"/>
+            <circle class="gauge__fill" data-target="80" cx="50" cy="50" r="45" style="stroke:var(--green-500)"/>
+          </svg>
+          <div class="gauge__value"><span class="stat__num" data-count="128229" data-dec="0">0</span></div>
+        </div>
+        <div class="stat__label">Ton CO₂/tahun dihemat (1 unit, 8.000 jam)</div>
+      </div>
+      <div class="stat stat--navy" data-reveal data-delay="2">
+        <div class="gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="gauge__track" cx="50" cy="50" r="45"/>
+            <circle class="gauge__fill" data-target="90" cx="50" cy="50" r="45" style="stroke:var(--blue-500)"/>
+          </svg>
+          <div class="gauge__value"><span class="stat__num" data-count="42.1933" data-dec="4">0</span></div>
+        </div>
+        <div class="stat__label">Efisiensi siklus termal tertinggi (%)</div>
+      </div>
+      <div class="stat" data-reveal data-delay="3">
+        <div class="gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="gauge__track" cx="50" cy="50" r="45"/>
+            <circle class="gauge__fill" data-target="100" cx="50" cy="50" r="45"/>
+          </svg>
+          <div class="gauge__value"><span class="stat__num" data-count="7" data-dec="0">0</span></div>
+        </div>
+        <div class="stat__label">Rasio optimal (skor 4,05)</div>
+      </div>
+      <div class="stat stat--navy" data-reveal data-delay="4">
+        <div class="gauge">
+          <svg viewBox="0 0 100 100">
+            <circle class="gauge__track" cx="50" cy="50" r="45"/>
+            <circle class="gauge__fill" data-target="85" cx="50" cy="50" r="45" style="stroke:var(--blue-500)"/>
+          </svg>
+          <div class="gauge__value"><span class="stat__num" data-count="400" data-dec="0">0</span></div>
+        </div>
+        <div class="stat__label">Kapasitas PLTU Paiton Unit 2 (MW)</div>
+      </div>
+    </div>
+
+    <div class="card" data-reveal>
+      <h3>Abstrak</h3>
+      <p class="prose">Penelitian ini menganalisis pengaruh variasi rasio <strong>co-firing sawdust</strong> (3%, 5%, dan 7% basis massa) pada PLTU 400 MW terhadap kinerja termal dan emisi gas rumah kaca, menggunakan simulasi siklus termal <strong>SteamPRO 21.0 (Thermoflow)</strong>. Hasil menunjukkan co-firing sawdust menurunkan emisi CO₂ secara signifikan — hingga 5,72% pada rasio 7% — dengan dampak yang minimal terhadap efisiensi siklus, bahkan menaikkannya tipis. Skoring multi-kriteria menetapkan rasio 7% sebagai konfigurasi optimal untuk mendukung transisi energi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. LATAR BELAKANG ============ -->
+<section class="section section--alt" id="latar">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Latar Belakang</span>
+      <h2 class="section-title" data-reveal data-delay="1">Mengapa <span class="accent">Co-Firing</span> Penting Sekarang</h2>
+      <p class="section-lead" data-reveal data-delay="2">Strategi transisi energi tercepat: mendekarbonisasi pembangkit eksisting tanpa membangun yang baru.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card card--hover" data-reveal>
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20M4 22V10l8-6 8 6v12M9 22v-6h6v6"/><path d="M12 4v3"/></svg></div>
+        <h3>Target Nasional</h3>
+        <p>Indonesia menargetkan peningkatan bauran EBT dan <strong>Net Zero Emission 2060</strong>, menuntut langkah konkret di sektor pembangkitan listrik.</p>
+      </div>
+      <div class="card card--hover" data-reveal data-delay="1">
+        <div class="card__icon card__icon--fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s-1 4 2 4c2 0 2-3 1-5 .8.6 4 3.2 4 7a6 6 0 1 1-12 0c0-5 6-10 6-11z"/></svg></div>
+        <h3>PLTU = Emiter Terbesar</h3>
+        <p>PLTU batubara merupakan penyumbang emisi CO₂ terbesar di sektor pembangkitan, menjadikannya prioritas utama untuk dekarbonisasi.</p>
+      </div>
+      <div class="card card--hover" data-reveal data-delay="2">
+        <div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8a7 7 0 0 1-7 7zM5 22c0-6 3-9 7-11"/></svg></div>
+        <h3>Sawdust: Limbah Bernilai</h3>
+        <p>Limbah industri kayu yang melimpah, kadar sulfur & abu rendah, dan bersifat <strong>carbon-neutral</strong> menurut IPCC.</p>
+      </div>
+    </div>
+    <div class="card" data-reveal style="margin-top:28px">
+      <p class="prose"><strong>Co-firing biomassa</strong> adalah strategi transisi energi tercepat karena memanfaatkan infrastruktur boiler yang sudah ada. Namun, dibutuhkan kajian rasio optimal untuk menjaga keseimbangan antara <strong>efisiensi</strong>, <strong>emisi</strong>, dan <strong>stabilitas operasi</strong> — celah inilah yang dijawab penelitian ini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. RUMUSAN MASALAH ============ -->
+<section class="section" id="rumusan">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Rumusan Masalah</span>
+      <h2 class="section-title" data-reveal data-delay="1">Tiga Pertanyaan <span class="accent">Riset</span></h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card numbered card--hover" data-reveal><span class="badge-num">1</span><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></div><h3>Kinerja Termal</h3><p>Bagaimana variasi rasio co-firing sawdust 3%, 5%, dan 7% memengaruhi efisiensi termal dan output listrik boiler PLTU?</p></div>
+      <div class="card numbered card--hover" data-reveal data-delay="1"><span class="badge-num">2</span><div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div><h3>Emisi Gas Buang</h3><p>Bagaimana pengaruh variasi rasio co-firing terhadap emisi gas buang (CO₂ dan SO₂)?</p></div>
+      <div class="card numbered card--hover" data-reveal data-delay="2"><span class="badge-num">3</span><div class="card__icon card__icon--fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Rasio Optimal</h3><p>Berapa rasio co-firing optimal yang memberikan keseimbangan terbaik antara efisiensi, emisi, dan kelayakan operasi?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. TUJUAN & MANFAAT ============ -->
+<section class="section section--alt" id="tujuan">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Tujuan & Manfaat</span>
+      <h2 class="section-title" data-reveal data-delay="1">Apa yang Ingin <span class="accent">Dicapai</span></h2>
+    </div>
+    <div class="split">
+      <div class="split__media" data-reveal>
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>Tujuan Penelitian</h3>
+          <ul class="prose" style="display:grid;gap:10px;margin-top:8px">
+            <li> Menganalisis efek variasi 3/5/7% terhadap efisiensi termal & output boiler.</li>
+            <li> Mengevaluasi pengaruh terhadap emisi CO₂ dan SO₂.</li>
+            <li> Menyusun panduan rasio co-firing optimal untuk mendukung target EBT.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="split__content" data-reveal data-delay="1">
+        <div class="card">
+          <div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7S9 2 6.5 4 7 7 12 7zM12 7s3-5 5.5-3-1 3-5.5 3z"/></svg></div>
+          <h3>Manfaat</h3>
+          <ul class="prose" style="display:grid;gap:10px;margin-top:8px">
+            <li> Rekomendasi rasio co-firing 3–7% untuk PLTU eksisting.</li>
+            <li> Referensi ilmiah untuk percepatan transisi energi.</li>
+            <li> Pemanfaatan limbah biomassa & dukungan nyata Net Zero Emission 2060.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. TINJAUAN PUSTAKA ============ -->
+<section class="section" id="pustaka">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Tinjauan Pustaka</span>
+      <h2 class="section-title" data-reveal data-delay="1">Penelitian <span class="accent">Terdahulu</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Lima studi rujukan memetakan apa yang sudah diketahui — dan celah yang penelitian ini isi.</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead><tr><th>Peneliti (Tahun)</th><th>Metode</th><th>Temuan Utama</th></tr></thead>
+        <tbody>
+          <tr><td>Issafira (2025)</td><td>Eksperimen pilot, ASME PTC 4</td><td>η boiler <span class="hi">86,8%</span> pada 5% sawdust</td></tr>
+          <tr><td>Arifin dkk. (2024)</td><td>Pilot 3 unit PLTU PC</td><td>η 86,8% (direct); biaya & emisi turun</td></tr>
+          <tr><td>Prabowo (2025)</td><td>Simulasi CFD (3–12%)</td><td>Rasio tinggi menurunkan suhu, risiko <span class="hi">slagging</span></td></tr>
+          <tr><td>Lubis (2025)</td><td>Operasional PLTU 110 MW</td><td>NPHR 3% naik 3,87%; hemat biaya</td></tr>
+          <tr><td>Dwiaji (2023)</td><td>Observasi beban</td><td>Peralatan boiler aman saat co-firing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" data-reveal style="margin-top:24px;border-left:4px solid var(--amber-500)">
+      <h3 style="color:var(--amber-400)">Celah Penelitian (Research Gap)</h3>
+      <p>Mayoritas studi terdahulu bersifat eksperimen atau CFD. Studi ini menghadirkan <strong>simulasi termodinamik SteamPRO</strong> pada PLTU <strong>400 MW</strong> dengan konfigurasi <strong>7 feedwater heater</strong> — skala dan pendekatan yang belum banyak dieksplorasi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. DASAR TEORI: CO-FIRING ============ -->
+<section class="section section--alt" id="teori">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Dasar Teori</span>
+      <h2 class="section-title" data-reveal data-delay="1">Co-Firing <span class="accent">Biomassa</span></h2>
+    </div>
+    <div class="split split--reverse">
+      <div class="split__media" data-reveal>
+        <div class="card">
+          <div class="card__icon card__icon--fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s-1 4 2 4c2 0 2-3 1-5 .8.6 4 3.2 4 7a6 6 0 1 1-12 0c0-5 6-10 6-11z"/></svg></div>
+          <h3>Prinsip Co-Firing</h3>
+          <p class="prose">Co-firing adalah pembakaran bersama biomassa dan batubara dalam boiler yang sama, bertujuan menurunkan ketergantungan fosil dan emisi CO₂.</p>
+          <div class="pill-row">
+            <span class="pill pill--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Rasio 3–7%: efisiensi stabil</span>
+            <span class="pill pill--fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Rasio tinggi: slagging & korosi</span>
+          </div>
+        </div>
+      </div>
+      <div class="split__content prose" data-reveal data-delay="1">
+        <p>Pada rasio rendah (3–7%), efisiensi pembakaran tetap stabil. Pada rasio tinggi, abu biomassa yang kaya <strong>alkali dan klorin</strong> memunculkan risiko <strong>slagging, fouling, dan korosi</strong>.</p>
+        <p><strong>Batubara Adaro:</strong> HHV tinggi dengan sulfur sangat rendah (0,10%) — bahan bakar bersih relatif.</p>
+        <p><strong>Sawdust:</strong> LHV lebih rendah, namun <strong>volatile matter</strong> sangat tinggi (70–80%) sehingga mudah terbakar, dan bersifat <strong>carbon-neutral</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. DASAR TEORI: RANKINE ============ -->
+<section class="section" id="rankine">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Dasar Teori</span>
+      <h2 class="section-title" data-reveal data-delay="1">Siklus Rankine <span class="accent">Reheat-Regeneratif</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">PLTU Paiton Unit 2 beroperasi pada siklus Rankine dengan reheat dan regenerasi feedwater.</p>
+    </div>
+    <div class="split">
+      <figure class="figure split__media" id="ts-baseline" data-reveal>
+        <img src="TS DIAGRAM.png" alt="Diagram T-s baseline PLTU Paiton Unit 2" onerror="imgFallback(this)" />
+        <figcaption>Gambar 1 — Diagram T-s siklus baseline (SteamPRO 21.0)</figcaption>
+      </figure>
+      <div class="split__content prose" data-reveal data-delay="1">
+        <p>Konfigurasi <strong>feedwater heater DDDDCDDD</strong>: 4 LPH + 1 Deaerator + 3 HPH.</p>
+        <div class="pill-row">
+          <span class="pill">Main steam: 541,9 °C</span>
+          <span class="pill">177,6 bar</span>
+          <span class="pill">h = 3.395,6 kJ/kg</span>
+          <span class="pill pill--fire">Reheat: 541,4 °C</span>
+        </div>
+        <p style="margin-top:18px">Regenerasi melalui uap ekstraksi turbin meningkatkan efisiensi termal siklus ke kisaran <strong>37–40%</strong>, dengan reheat menjaga kualitas uap di tingkat tekanan rendah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================
+   SECTION A: DASAR TEORI STEAMPRO (BARU)
+   ================================================== -->
+<section class="section section-bluewhite" id="dasar-teori">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Dasar Teori</span>
+      <h2 class="section-title" data-reveal data-delay="1">Dasar Teori <span class="accent">SteamPro</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Pendekatan simulasi termodinamika untuk pemodelan pembangkit uap dan evaluasi co-firing.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card" data-reveal>
+        <div class="card__icon card__icon--navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+        </div>
+        <h3>Data Input</h3>
+        <ul class="prose">
+          <li><strong>Baseline:</strong> Data aktual PLTU Paiton 400 MW (menggunakan batubara Adaro).</li>
+          <li><strong>Co-firing:</strong> Menggunakan analisis ultimate & proximate dari biomasa <em>sawdust lokal</em> + nilai rata-rata tertimbang (weighted average) untuk skenario rasio co-firing 3%, 5%, dan 7%.</li>
+        </ul>
+      </div>
+      <div class="card" data-reveal data-delay="1">
+        <div class="card__icon card__icon--navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        </div>
+        <h3>Langkah Simulasi</h3>
+        <ul class="prose">
+          <li>Input <strong>kriteria pembangkit</strong> (plant criteria) & <strong>campuran bahan bakar</strong> (fuel blend).</li>
+          <li>Pengaturan kondisi tunak beban penuh (<strong>steady-state full load</strong>).</li>
+          <li>Menjalankan simulasi → mengekstrak data <strong>keseimbangan panas</strong> (heat balance), efisiensi, NPHR, dan emisi.</li>
+        </ul>
+      </div>
+      <div class="card" data-reveal data-delay="2">
+        <div class="card__icon card__icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+        </div>
+        <h3>Validasi</h3>
+        <ul class="prose">
+          <li>Membandingkan hasil simulasi dengan data <strong>DCS PLTU aktual</strong>.</li>
+          <li>Batas kesalahan maksimum <strong>5%</strong> untuk menjamin keandalan model.</li>
+        </ul>
+      </div>
+      <div class="card" data-reveal data-delay="3">
+        <div class="card__icon card__icon--navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 4-6"/></svg>
+        </div>
+        <h3>Analisis</h3>
+        <ul class="prose">
+          <li>Menggunakan metode <strong>deskriptif-komparatif</strong> untuk menentukan rasio optimal.</li>
+          <li>Mempertimbangkan keseimbangan efisiensi termal, pengurangan emisi, dan kelayakan operasional.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================
+   SECTION B: DATA BAHAN BAKAR - ULTIMATE ANALYSIS (BARU)
+   ================================================== -->
+<section class="section" id="ultimate">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Data Bahan Bakar</span>
+      <h2 class="section-title" data-reveal data-delay="1">Ultimate <span class="accent">Analysis</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Kondisi <strong>As Received (AR)</strong> — komposisi unsur batubara Adaro.</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead>
+          <tr>
+            <th>Ultimate Analysis</th>
+            <th>Unit</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Carbon Content (AR)</td><td>wt%</td><td class="hi">45,65</td></tr>
+          <tr><td>Hydrogen Content (AR)</td><td>wt%</td><td class="hi">3,22</td></tr>
+          <tr><td>Oxygen Content (AR)</td><td>wt%</td><td class="hi">13,36</td></tr>
+          <tr><td>Sulfur Content (AR)</td><td>wt%</td><td class="hi">0,10</td></tr>
+          <tr><td>Nitrogen Content (AR)</td><td>wt%</td><td class="hi">0,46</td></tr>
+          <tr><td>Ash Content (AR)</td><td>wt%</td><td class="hi">2,51</td></tr>
+          <tr><td>Moisture Content (AR)</td><td>wt%</td><td class="hi">32,57</td></tr>
+          <tr><td>HHV</td><td>kcal/kg</td><td class="hi">4.207</td></tr>
+          <tr class="total-row"><td>Total</td><td>wt%</td><td class="hi">97,87</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================
+   SECTION C: DATA BAHAN BAKAR - PROXIMATE ANALYSIS & RESIDU (BARU)
+   ================================================== -->
+<section class="section section--alt" id="proximate">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Data Bahan Bakar</span>
+      <h2 class="section-title" data-reveal data-delay="1">Proximate Analysis & <span class="accent">Data Residu</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Karakteristik pembakaran dan fraksi residu abu untuk kalibrasi heat balance.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="table-wrap" data-reveal>
+        <h3 class="table-group-title">Proximate Analysis</h3>
+        <table>
+          <thead>
+            <tr><th>Proximate Analysis</th><th>Unit</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Total Moisture Content (AR)</td><td>wt%</td><td class="hi">32,57</td></tr>
+            <tr><td>Fixed Carbon Content (AR)</td><td>wt%</td><td class="hi">29,96</td></tr>
+            <tr><td>Volatile Matter (AR)</td><td>wt%</td><td class="hi">33,25</td></tr>
+            <tr><td>Ash Content (AR)</td><td>wt%</td><td class="hi">2,51</td></tr>
+            <tr class="total-row"><td>Total</td><td>wt%</td><td class="hi">98,30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" data-reveal data-delay="1">
+        <h3 class="table-group-title">Data Residu Fly Ash / Bottom Ash</h3>
+        <table>
+          <thead>
+            <tr><th>Residu Parameter</th><th>Unit</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Carbon Content in Fly Ash</td><td>wt %</td><td class="hi">0,09</td></tr>
+            <tr><td>Carbon Content in Fly Ash Eco Outlet</td><td>wt %</td><td class="hi">0,24</td></tr>
+            <tr><td>Carbon Content in Bottom Ash</td><td>wt %</td><td class="hi">1,29</td></tr>
+            <tr><td>Fly Ash Split</td><td>%</td><td class="hi">0,85</td></tr>
+            <tr><td>Fly Ash Eco Split</td><td>%</td><td class="hi">0,05</td></tr>
+            <tr><td>Bottom Ash Split</td><td>%</td><td class="hi">0,10</td></tr>
+            <tr><td>Mass of Residue</td><td>kg/kg fuel</td><td class="hi">0,03</td></tr>
+            <tr><td>Carbon in Ash</td><td>kg/kg refuse</td><td class="hi">0,22</td></tr>
+            <tr><td>Unburn Carbon in Fuel</td><td>wt%</td><td class="hi">0,01</td></tr>
+            <tr><td>Carbon Burned Content</td><td>wt%</td><td class="hi">45,64</td></tr>
+            <tr><td>C</td><td>%</td><td class="hi">45,65</td></tr>
+            <tr><td>H</td><td>%</td><td class="hi">3,22</td></tr>
+            <tr><td>N</td><td>%</td><td class="hi">0,46</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. METODOLOGI ============ -->
+<section class="section" id="metode">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Metodologi</span>
+      <h2 class="section-title" data-reveal data-delay="1">Enam Tahap <span class="accent">Penelitian</span></h2>
+    </div>
+    <div class="flow">
+      <div class="flow__step" data-reveal><span class="n">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></div><h4>Studi Literatur</h4><p>Pengumpulan teori co-firing, siklus Rankine, & studi terdahulu.</p></div>
+      <div class="flow__step" data-reveal data-delay="1"><span class="n">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg></div><h4>Data PLTU (DCS)</h4><p>Data aktual performance test PLTU Paiton Unit 2.</p></div>
+      <div class="flow__step" data-reveal data-delay="2"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg></div><h4>Karakterisasi BB</h4><p>Analisis proksimat & ultimat batubara dan sawdust.</p></div>
+      <div class="flow__step" data-reveal data-delay="1"><span class="n">4</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h4>Simulasi SteamPRO</h4><p>Pemodelan 4 variasi: 0 / 3 / 5 / 7%.</p></div>
+      <div class="flow__step" data-reveal data-delay="2"><span class="n">5</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 4-6"/></svg></div><h4>Analisis Termal & Emisi</h4><p>Evaluasi efisiensi, NPHR, CO₂, dan SO₂.</p></div>
+      <div class="flow__step" data-reveal data-delay="3"><span class="n">6</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 20l-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg></div><h4>Rasio Optimal</h4><p>Skoring multi-kriteria untuk rekomendasi.</p></div>
+    </div>
+    <div class="card" data-reveal style="margin-top:28px">
+      <p class="prose"><strong>Catatan metode:</strong> eksperimental berbasis simulasi termodinamika <strong>steady-state</strong> (beban penuh, excess air konstan). Properti campuran dihitung via <strong>rule of mixtures</strong> (R² &gt; 0,98). Efisiensi boiler memakai metode <strong>heat loss ASME PTC 4-1998</strong> basis LHV.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================
+   SECTION D: BAGAN ALUR METODOLOGI SIMULASI (BARU)
+   ================================================== -->
+<section class="section section-bluewhite" id="alur">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Metodologi Simulasi</span>
+      <h2 class="section-title" data-reveal data-delay="1">Bagan Alur Metodologi <span class="accent">Penelitian</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Alur logika pemodelan SteamPRO dengan iterasi validasi untuk tiap variasi co-firing.</p>
+    </div>
+
+    <div class="flow-diagram" data-reveal>
+      <!-- Start -->
+      <div class="flow-node flow-node--start">Mulai</div>
+      <div class="flow-arrow"></div>
+
+      <!-- Step 1 -->
+      <div class="flow-row">
+        <div class="flow-card">Perumusan Masalah & Studi Literatur</div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- Step 2 -->
+      <div class="flow-row">
+        <div class="flow-card">Pengumpulan Data<br><span class="ratio">Load Hasil Lab Bahan Bakar & Data DCS PLTU Co-Firing</span></div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- Step 3 -->
+      <div class="flow-row">
+        <div class="flow-card">Pembuatan Model PLTU Co-Firing<br><span class="ratio">Direct Method · Kapasitas 400 MW</span></div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- Branch 3 Variations -->
+      <div class="flow-row flow-row--branch">
+        <div class="flow-card flow-card--branch">
+          <strong>Variasi 1</strong>
+          <span class="ratio">97% Batu Bara</span>
+          <span class="ratio">3% Biomasa</span>
+        </div>
+        <div class="flow-card flow-card--branch">
+          <strong>Variasi 2</strong>
+          <span class="ratio">95% Batu Bara</span>
+          <span class="ratio">5% Biomasa</span>
+        </div>
+        <div class="flow-card flow-card--branch">
+          <strong>Variasi 3</strong>
+          <span class="ratio">93% Batu Bara</span>
+          <span class="ratio">7% Biomasa</span>
+        </div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- Iteration & Validation -->
+      <div class="flow-row">
+        <div class="flow-card">
+          <div class="iteration-box">
+            <p><strong>Langkah 1:</strong> Konfigurasi Data PLTU di SteamPro.</p>
+            <p><strong>Langkah 2:</strong> Jalankan Simulasi → Dapatkan Data Testing.</p>
+            <div class="decision">
+              <div class="decision-diamond">
+                <span>Validasi Error<br>&lt; 5% ?</span>
+              </div>
+              <div class="decision-paths">
+                <div class="path-no">Tidak<br>→ Kembali ke Konfigurasi</div>
+                <div class="path-yes">Ya<br>→ Hasil Simulasi per Variasi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- Consolidation -->
+      <div class="flow-row">
+        <div class="flow-card">
+          Konsolidasi Hasil<br>
+          <span class="ratio">Variabel Efisiensi Direct Boiler & Efisiensi Turbin</span>
+        </div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-row">
+        <div class="flow-card">
+          Menentukan Rekomendasi Rasio Optimal<br>
+          <span class="ratio">Berdasarkan Efisiensi Termal & Pengurangan Emisi</span>
+        </div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-row">
+        <div class="flow-card">
+          Menganalisa Aspek Termodinamika<br>
+          <span class="ratio">Pengaruh terhadap Parameter Operasional</span>
+        </div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-row">
+        <div class="flow-card">Hasil, Kesimpulan, Saran, dan Implementasi</div>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <!-- End -->
+      <div class="flow-node flow-node--end">Selesai</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. OBJEK & DATA ============ -->
+<section class="section" id="objek">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Objek Penelitian</span>
+      <h2 class="section-title" data-reveal data-delay="1">PLTU Paiton Unit 2 & <span class="accent">Empat Variasi</span></h2>
+    </div>
+    <div class="grid grid-4" style="margin-bottom:34px">
+      <div class="card card--hover center" data-reveal><div class="card__icon" style="margin-inline:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg></div><h3>400 MW</h3><p>PLTU Paiton Unit 2</p></div>
+      <div class="card card--hover center" data-reveal data-delay="1"><div class="card__icon card__icon--fire" style="margin-inline:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg></div><h3>Adaro</h3><p>Batubara, sulfur rendah</p></div>
+      <div class="card card--hover center" data-reveal data-delay="2"><div class="card__icon card__icon--green" style="margin-inline:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8a7 7 0 0 1-7 7z"/></svg></div><h3>Sawdust</h3><p>Biomassa, carbon-neutral</p></div>
+      <div class="card card--hover center" data-reveal data-delay="3"><div class="card__icon" style="margin-inline:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>SteamPRO 21.0</h3><p>Thermoflow</p></div>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead><tr><th>Variasi</th><th>Batubara (massa)</th><th>Sawdust (massa)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Baseline</strong></td><td>100%</td><td>0%</td></tr>
+          <tr><td>Co-firing</td><td>97%</td><td class="hi">3%</td></tr>
+          <tr><td>Co-firing</td><td>95%</td><td class="hi">5%</td></tr>
+          <tr><td>Co-firing</td><td>93%</td><td class="hi">7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. KARAKTERISTIK BAHAN BAKAR ============ -->
+<section class="section section--alt" id="bahan-bakar">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Karakteristik Bahan Bakar</span>
+      <h2 class="section-title" data-reveal data-delay="1">Adaro vs <span class="accent">Sawdust</span></h2>
+    </div>
+    <div class="split">
+      <div class="table-wrap split__media" data-reveal>
+        <table>
+          <thead><tr><th>Parameter</th><th>Adaro</th><th>Sawdust</th></tr></thead>
+          <tbody>
+            <tr><td>Moisture</td><td>~32,57%</td><td>~41,74%</td></tr>
+            <tr><td>Volatile Matter</td><td>~37,5%</td><td class="hi">70–80%</td></tr>
+            <tr><td>Sulfur</td><td>0,10%</td><td>0,07%</td></tr>
+            <tr><td>LHV</td><td>Tinggi</td><td>3.580–4.300 kcal/kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split__content" data-reveal data-delay="1">
+        <div class="card" style="border-left:4px solid var(--amber-500)">
+          <h3 style="color:var(--amber-400)">Temuan Kunci</h3>
+          <p class="prose">HHV campuran turun dari <strong>4.207 → 4.101 kcal/kg</strong> (turun <strong>2,52%</strong> pada rasio 7%).</p>
+          <p class="prose">Konsekuensinya, laju massa bahan bakar yang dibutuhkan <strong>naik</strong> untuk mempertahankan output daya yang sama.</p>
+          <div class="pill-row">
+            <span class="pill pill--green">Sulfur sawdust lebih rendah</span>
+            <span class="pill pill--fire">Volatile matter tinggi → mudah terbakar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. VALIDASI MODEL ============ -->
+<section class="section" id="validasi">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Validasi Model</span>
+      <h2 class="section-title" data-reveal data-delay="1">Simulasi vs <span class="accent">Data Aktual</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Hasil simulasi baseline divalidasi terhadap data aktual performance test PLTU Paiton Unit 2.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat stat--navy" data-reveal><div class="stat__num" data-count="177.6" data-dec="1">0<span class="unit">bar</span></div><div class="stat__label">Tekanan uap utama</div></div>
+      <div class="stat" data-reveal data-delay="1"><div class="stat__num" data-count="541.9" data-dec="1">0<span class="unit">°C</span></div><div class="stat__label">Temperatur uap utama</div></div>
+      <div class="stat stat--navy" data-reveal data-delay="2"><div class="stat__num" data-count="3395.6" data-dec="1">0</div><div class="stat__label">Entalpi uap (kJ/kg)</div></div>
+      <div class="stat stat--green" data-reveal data-delay="3"><div class="stat__num" data-count="400" data-dec="0">0<span class="unit">MW</span></div><div class="stat__label">Daya keluaran</div></div>
+      <div class="stat" data-reveal data-delay="4"><div class="stat__num" data-count="541.4" data-dec="1">0<span class="unit">°C</span></div><div class="stat__label">Temperatur reheat</div></div>
+    </div>
+    <div class="card center" data-reveal style="margin-top:30px;background:linear-gradient(135deg,#14532d,#166534);color:#fff;border:0">
+      <h3 style="color:#fff;display:inline-flex;align-items:center;gap:10px;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg> Kesesuaian Tinggi → Model Valid</h3>
+      <p style="color:rgba(255,255,255,.9)">Penyimpangan tekanan, temperatur, laju aliran, dan daya berada dalam toleransi yang dapat diterima, memvalidasi model SteamPRO sebagai basis analisis variasi co-firing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================
+   SECTION E: PARAMETER VARIASI CO-FIRING (BARU - SEKSI UTAMA)
+   ================================================== -->
+<section class="section main-section" id="variasi">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Parameter Utama</span>
+      <h2 class="section-title" data-reveal data-delay="1">2. PARAMETER VARIASI <span class="accent">CO-FIRING</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Semua pada Beban <strong>400 MW</strong> — matriks komparatif baseline dan tiga skenario co-firing.</p>
+    </div>
+
+    <div class="table-wrap parameter-table" data-reveal>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Satuan</th>
+            <th>Baseline (0%)</th>
+            <th>Co-firing 3%</th>
+            <th>Co-firing 5%</th>
+            <th>Co-firing 7%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Rasio sawdust</td><td>%</td><td class="value-highlight">0</td><td class="value-highlight">3</td><td class="value-highlight">5</td><td class="value-highlight">7</td></tr>
+          <tr><td>Laju alir batubara (ṁ<sub>coal</sub>)</td><td>kg/s</td><td class="value-highlight">46,47</td><td class="value-highlight">45,34</td><td class="value-highlight">44,56</td><td class="value-highlight">43,81</td></tr>
+          <tr><td>Laju alir sawdust (ṁ<sub>sd</sub>)</td><td>kg/s</td><td class="value-highlight">0,00</td><td class="value-highlight">1,40</td><td class="value-highlight">2,35</td><td class="value-highlight">3,30</td></tr>
+          <tr><td>Laju alir bahan bakar (ṁ<sub>fuel</sub>)</td><td>kg/s</td><td class="value-highlight">46,47</td><td class="value-highlight">46,74</td><td class="value-highlight">46,91</td><td class="value-highlight">47,11</td></tr>
+          <tr><td>NPHR (LHV)</td><td>kJ/kWh</td><td class="value-highlight">9.144</td><td class="value-highlight">9.142</td><td class="value-highlight">9.140</td><td class="value-highlight">9.138</td></tr>
+          <tr><td>Efisiensi boiler (η<sub>boiler</sub>)</td><td>%</td><td class="value-highlight">93,44</td><td class="value-highlight">93,41</td><td class="value-highlight">93,39</td><td class="value-highlight">93,37</td></tr>
+          <tr><td>Efisiensi total (η<sub>total</sub>)</td><td>%</td><td class="value-highlight">39,3701</td><td class="value-highlight">39,3787</td><td class="value-highlight">39,3873</td><td class="value-highlight">39,3959</td></tr>
+          <tr><td>Efisiensi siklus (η<sub>siklus</sub>)</td><td>%</td><td class="value-highlight">42,1341</td><td class="value-highlight">42,1568</td><td class="value-highlight">42,1751</td><td class="value-highlight">42,1933</td></tr>
+          <tr><td>C campuran (C<sub>mix</sub>)</td><td>%</td><td class="value-highlight">45,6500</td><td class="value-highlight">45,1223</td><td class="value-highlight">44,7705</td><td class="value-highlight">44,4187</td></tr>
+          <tr><td>S campuran (S<sub>mix</sub>)</td><td>%</td><td class="value-highlight">0,1000</td><td class="value-highlight">0,0991</td><td class="value-highlight">0,0985</td><td class="value-highlight">0,0979</td></tr>
+          <tr><td>Udara teoritis (A<sub>th</sub>)</td><td>kg/kg</td><td class="value-highlight">5,7901</td><td class="value-highlight">5,7141</td><td class="value-highlight">5,6634</td><td class="value-highlight">5,6128</td></tr>
+          <tr><td>Udara aktual (A<sub>act</sub>)</td><td>kg/kg</td><td class="value-highlight">8,0094</td><td class="value-highlight">7,9043</td><td class="value-highlight">7,8342</td><td class="value-highlight">7,7641</td></tr>
+          <tr><td>Laju alir udara (ṁ<sub>udara</sub>)</td><td>kg/s</td><td class="value-highlight">372,20</td><td class="value-highlight">369,45</td><td class="value-highlight">367,50</td><td class="value-highlight">365,77</td></tr>
+          <tr><td>Emisi CO₂ (ṁ<sub>CO2</sub>)</td><td>kg/s</td><td class="value-highlight">77,7830</td><td class="value-highlight">75,8916</td><td class="value-highlight">74,5860</td><td class="value-highlight">73,3306</td></tr>
+          <tr><td>Emisi SO₂ (ṁ<sub>SO2</sub>)</td><td>kg/s</td><td class="value-highlight">0,09294</td><td class="value-highlight">0,09264</td><td class="value-highlight">0,09241</td><td class="value-highlight">0,09224</td></tr>
+          <tr><td>Reduksi CO₂ vs baseline</td><td>%</td><td class="value-highlight">0,00</td><td class="value-highlight">2,43</td><td class="value-highlight">4,11</td><td class="value-highlight">5,72</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. HASIL: EFISIENSI BOILER ============ -->
+<section class="section section--alt" id="hasil-boiler">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Hasil · 1/4</span>
+      <h2 class="section-title" data-reveal data-delay="1">Efisiensi <span class="accent">Boiler</span></h2>
+    </div>
+    <div class="split">
+      <div class="chart-card split__media" data-reveal>
+        <h3>Efisiensi Boiler (LHV) vs Rasio</h3>
+        <p class="sub">Metode heat loss ASME PTC 4-1998</p>
+        <div class="chart-wrap"><canvas id="chartBoiler" aria-label="Grafik efisiensi boiler vs rasio co-firing"></canvas></div>
+      </div>
+      <div class="split__content prose" data-reveal data-delay="1">
+        <p>Efisiensi boiler turun <strong>sangat kecil</strong>: dari <strong>93,44% → 93,37%</strong> — hanya 0,07 poin persen pada rasio 7%.</p>
+        <p>Penyebabnya: <strong>moisture</strong> sawdust yang lebih tinggi meningkatkan <em>moisture loss</em> di gas buang.</p>
+        <div class="pill-row">
+          <span class="pill pill--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Masih dalam batas operasional</span>
+          <span class="pill">Δη ≈ −0,07 pp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. HASIL: NPHR & SIKLUS ============ -->
+<section class="section" id="hasil-nphr">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Hasil · 2/4</span>
+      <h2 class="section-title" data-reveal data-delay="1">NPHR & Efisiensi <span class="accent">Siklus Termal</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Yang mengejutkan: co-firing justru sedikit <strong>memperbaiki</strong> efisiensi siklus.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="chart-card" data-reveal><h3>NPHR vs Rasio</h3><p class="sub">Net Plant Heat Rate — makin rendah makin efisien</p><div class="chart-wrap"><canvas id="chartNphr" aria-label="Grafik NPHR"></canvas></div></div>
+      <div class="chart-card" data-reveal data-delay="1"><h3>Efisiensi Siklus Termal vs Rasio</h3><p class="sub">Persentase efisiensi siklus</p><div class="chart-wrap"><canvas id="chartSiklus" aria-label="Grafik efisiensi siklus termal"></canvas></div></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="card" data-reveal><h3 style="color:var(--green-400)">NPHR ↓ Membaik</h3><p>NPHR turun dari <strong>9.144 → 9.138 kJ/kWh</strong> — pembangkit menjadi sedikit lebih efisien dalam mengonversi energi bahan bakar.</p></div>
+      <div class="card" data-reveal data-delay="1"><h3 style="color:var(--green-400)">Efisiensi Siklus ↑ Naik</h3><p>Efisiensi siklus termal naik dari <strong>42,1341% → 42,1933%</strong> seiring meningkatnya rasio co-firing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. HASIL: REDUKSI CO2 ============ -->
+<section class="section section--alt" id="hasil-co2">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Hasil · 3/4</span>
+      <h2 class="section-title" data-reveal data-delay="1">Reduksi Emisi <span class="accent">CO₂</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Inilah hasil paling berdampak — penurunan emisi karbon yang nyata.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="chart-card" data-reveal><h3>Laju Emisi CO₂ vs Rasio</h3><p class="sub">kg/s</p><div class="chart-wrap"><canvas id="chartCo2" aria-label="Grafik laju emisi CO2"></canvas></div></div>
+      <div class="chart-card" data-reveal data-delay="1"><h3>Reduksi CO₂ vs Baseline</h3><p class="sub">% penurunan dibanding 0%</p><div class="chart-wrap"><canvas id="chartReduksi" aria-label="Grafik reduksi CO2"></canvas></div></div>
+    </div>
+    <div class="card center" data-reveal style="margin-top:26px;background:linear-gradient(135deg,#14532d,#166534);color:#fff;border:0">
+      <h3 style="color:#fff">Setara serapan ±10,8 juta pohon dewasa</h3>
+      <p style="color:rgba(255,255,255,.9)">Laju CO₂ turun <strong>77,78 → 73,33 kg/s</strong> (−5,72% pada rasio 7%) — setara <strong>±128.229 ton CO₂/tahun</strong> per unit (8.000 jam operasi), atau ~10,8 juta pohon dewasa jika diterapkan pada 2 unit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16. HASIL: SO2 & FUEL ============ -->
+<section class="section" id="hasil-so2">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Hasil · 4/4</span>
+      <h2 class="section-title" data-reveal data-delay="1">Emisi SO₂ & <span class="accent">Optimalisasi Bahan Bakar</span></h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="chart-card" data-reveal><h3>Laju Emisi SO₂ vs Rasio</h3><p class="sub">kg/s</p><div class="chart-wrap"><canvas id="chartSo2" aria-label="Grafik laju emisi SO2"></canvas></div></div>
+      <div class="chart-card" data-reveal data-delay="1"><h3>Laju Alir Bahan Bakar</h3><p class="sub">Batubara + sawdust (kg/s)</p><div class="chart-wrap"><canvas id="chartFuel" aria-label="Grafik laju alir bahan bakar"></canvas></div></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="card" data-reveal><h3>SO₂ turun tipis (−0,75%)</h3><p>Reduksi SO₂ kecil: <strong>0,09294 → 0,09224 kg/s</strong>, karena kadar sulfur Adaro sudah mendekati sawdust.</p></div>
+      <div class="card" data-reveal data-delay="1"><h3>Komposisi bahan bakar bergeser</h3><p>Porsi batubara turun <strong>46,47 → 43,81 kg/s</strong>; sawdust naik <strong>0 → 3,30 kg/s</strong>; total naik tipis (46,47 → 47,11 kg/s).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. DIAGRAM T-s (INTERAKTIF) ============ -->
+<section class="section section--alt" id="ts">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Diagram T-s · Interaktif</span>
+      <h2 class="section-title" data-reveal data-delay="1">Lintasan Siklus per <span class="accent">Variasi</span></h2>
+      <p class="section-lead" data-reveal data-delay="2">Arahkan/ sentuh tiap titik untuk melihat nama tahapan, temperatur, dan entropi. Pilih variasi atau tampilkan overlay perbandingan.</p>
+    </div>
+
+    <div class="ts-toolbar" data-reveal role="group" aria-label="Pilih variasi diagram T-s">
+      <button class="ts-btn is-active" data-var="0" style="--c:#3b82f6">Baseline 0%</button>
+      <button class="ts-btn" data-var="3" style="--c:#22c55e">Co-firing 3%</button>
+      <button class="ts-btn" data-var="5" style="--c:#f59e0b">Co-firing 5%</button>
+      <button class="ts-btn" data-var="7" style="--c:#ef4444">Co-firing 7%</button>
+      <button class="ts-btn ts-btn--overlay" data-var="all">Overlay 4 Variasi</button>
+    </div>
+
+    <div class="chart-card ts-main" data-reveal>
+      <h3 id="tsTitle">Diagram T-s — Variasi Baseline (100% Batubara)</h3>
+      <p class="sub">Siklus Rankine reheat-regeneratif · PLTU Paiton Unit 2 (400 MW) · SteamPRO 21.0</p>
+      <div class="chart-wrap ts-wrap"><canvas id="chartTs" aria-label="Diagram T-s interaktif siklus Rankine"></canvas></div>
+    </div>
+
+    <div class="ts-thumbs" data-reveal data-delay="1">
+      <button class="ts-thumb is-active" data-var="0"><span class="sw" style="background:#3b82f6"></span>Baseline 0%</button>
+      <button class="ts-thumb" data-var="3"><span class="sw" style="background:#22c55e"></span>3%</button>
+      <button class="ts-thumb" data-var="5"><span class="sw" style="background:#f59e0b"></span>5%</button>
+      <button class="ts-thumb" data-var="7"><span class="sw" style="background:#ef4444"></span>7%</button>
+    </div>
+
+    <div class="card" data-reveal style="margin-top:28px;border-left:4px solid var(--blue-500)">
+      <p class="prose">Lintasan siklus <strong>hampir identik</strong> di semua variasi — artinya rasio 0–7% <strong>tidak mengubah karakteristik termodinamik</strong> siklus uap. Co-firing pada rentang ini <strong>aman</strong> diterapkan tanpa modifikasi siklus. Gunakan tombol <em>Overlay</em> untuk menumpuk keempat lintasan dan membandingkannya secara langsung.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18. RASIO OPTIMAL ============ -->
+<section class="section" id="optimal">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Penentuan Rasio Optimal</span>
+      <h2 class="section-title" data-reveal data-delay="1">Skoring <span class="accent">Multi-Kriteria</span></h2>
+    </div>
+    <div class="split">
+      <div class="chart-card split__media" data-reveal><h3>Skor Optimasi vs Rasio</h3><p class="sub">Bobot tertinggi: reduksi CO₂</p><div class="chart-wrap"><canvas id="chartSkor" aria-label="Grafik skor optimasi"></canvas></div></div>
+      <div class="reco split__content" data-reveal data-delay="1">
+        <span class="reco__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 20l-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg> REKOMENDASI</span>
+        <h3>7%<span>Rasio co-firing sawdust optimal</span></h3>
+        <p>Rasio 7% meraih skor tertinggi <strong>4,05</strong>, unggul pada kriteria reduksi CO₂ yang berbobot paling besar.</p>
+        <div class="score-row">
+          <div class="score-chip"><div class="r">Rasio 3%</div><div class="v">3,20</div></div>
+          <div class="score-chip"><div class="r">Rasio 5%</div><div class="v">3,50</div></div>
+          <div class="score-chip win"><div class="r">Rasio 7%</div><div class="v">4,05</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19. KESIMPULAN ============ -->
+<section class="section section--alt" id="kesimpulan">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Kesimpulan</span>
+      <h2 class="section-title" data-reveal data-delay="1">Lima Temuan <span class="accent">Utama</span></h2>
+    </div>
+    <ul class="icon-list">
+      <li data-reveal><span class="li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Efektif tanpa mengorbankan efisiensi</h4><p>Co-firing 3–7% efektif menurunkan emisi CO₂ tanpa menurunkan efisiensi siklus secara signifikan.</p></div></li>
+      <li data-reveal data-delay="1"><span class="li-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></span><div><h4>Dampak rasio 7%</h4><p>Reduksi CO₂ 5,72% (~128.229 ton/tahun) sekaligus hemat batubara 9,58 ton/jam (76.608 ton/tahun).</p></div></li>
+      <li data-reveal data-delay="2"><span class="li-ic navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 4-6"/></svg></span><div><h4>Efisiensi stabil</h4><p>Efisiensi siklus termal naik tipis (42,1341 → 42,1933%); η boiler turun kecil (93,44 → 93,37%).</p></div></li>
+      <li data-reveal data-delay="1"><span class="li-ic fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 20l-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg></span><div><h4>Rasio optimal = 7%</h4><p>Skor multi-kriteria tertinggi (4,05); direkomendasikan untuk implementasi pada PLTU Paiton Unit 2.</p></div></li>
+      <li data-reveal data-delay="2"><span class="li-ic fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/></svg></span><div><h4>Dampak samping yang perlu diawasi</h4><p>Penurunan HHV, kenaikan laju massa bahan bakar, serta risiko slagging/fouling/korosi dari abu biomassa.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 20. SARAN & PENUTUP ============ -->
+<section class="section" id="saran">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal><span class="dot"></span>Saran</span>
+      <h2 class="section-title" data-reveal data-delay="1">Langkah <span class="accent">Selanjutnya</span></h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card numbered card--hover" data-reveal><span class="badge-num">1</span><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><h3>Implementasi Bertahap</h3><p>Terapkan rasio 5–7% sebagai langkah transisi, didahului commissioning test menyeluruh.</p></div>
+      <div class="card numbered card--hover" data-reveal data-delay="1"><span class="badge-num">2</span><div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Analisis Tekno-Ekonomi</h3><p>Kaji biaya modifikasi, harga sawdust, dan potensi carbon credit untuk kelayakan finansial.</p></div>
+      <div class="card numbered card--hover" data-reveal data-delay="2"><span class="badge-num">3</span><div class="card__icon card__icon--fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s-1 4 2 4c2 0 2-3 1-5 .8.6 4 3.2 4 7a6 6 0 1 1-12 0c0-5 6-10 6-11z"/></svg></div><h3>Simulasi CFD</h3><p>Analisis distribusi temperatur furnace & evaluasi pembentukan NOx secara mendetail.</p></div>
+      <div class="card numbered card--hover" data-reveal data-delay="3"><span class="badge-num">4</span><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h3>Perluasan Studi</h3><p>Uji pada PLTU kapasitas lain (100/200/600 MW) dan jenis biomassa berbeda.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <p class="thanks">Terima Kasih — Mendukung <span class="accent">Transisi Energi Indonesia</span></p>
+    <p>Menuju Net Zero Emission 2060 melalui dekarbonisasi pembangkit eksisting.</p>
+    <p class="who">M. Athar Reza Ghani · NRP 2039221089</p>
+    <p>D4 Teknologi Rekayasa Konversi Energi (TRKE) · Departemen Teknik Mesin Industri (DTMI) · Institut Teknologi Sepuluh Nopember (ITS) · 2026</p>
+    <p class="small">Dosen Pembimbing: Dimitra Meidina Kusnadi, S.T., M.T. · Simulasi Termodinamika SteamPRO 21.0 (Thermoflow) · PLTU Paiton Unit 2 (400 MW)</p>
+  </div>
+</footer>
+
+<!-- scroll to top -->
+<button id="to-top" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button class="lb-close" id="lbClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+/* ==================================================
+   INDUSTRIAL THEME JAVASCRIPT
+   ================================================== */
+(function(){
+  'use strict';
+
+  /* ---------- Image fallback ---------- */
+  window.imgFallback = function(img){
+    const box = img.closest('.logo-box') || img.closest('.figure');
+    const name = img.src.split('/').pop() || 'gambar';
+    if(box){
+      box.innerHTML = '<div style="color:#ef4444;font-family:JetBrains Mono,monospace;font-size:.68rem;text-align:center;padding:6px;line-height:1.4;">' +
+                      '<div style="margin-bottom:4px;">⚠ Tidak ditemukan</div>' +
+                      '<strong>' + name + '</strong><br>' +
+                      '<span style="color:#94a3b8;font-size:.6rem;">Pastikan file ada di folder yang sama</span>' +
+                      '</div>';
+    }
+  };
+
+  /* ---------- Progress bar ---------- */
+  const bar = document.getElementById('progress-bar');
+  function updateProgress(){
+    const st = document.documentElement.scrollTop || document.body.scrollTop;
+    const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    bar.style.width = (st / sh * 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+
+  /* ---------- Navbar ---------- */
+  const nav = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  const links = navLinks.querySelectorAll('a');
+
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive:true});
+
+  navToggle.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  links.forEach(a=>a.addEventListener('click', ()=>{
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  /* Active nav link */
+  const sections = [...links].map(a=>a.getAttribute('href')).filter(h=>h.startsWith('#')).map(h=>document.querySelector(h));
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+  sections.forEach(s=>s && obs.observe(s));
+
+  /* ---------- Scroll reveal ---------- */
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  const revealObs = new IntersectionObserver((entries,observer)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || 0) * 120;
+        setTimeout(()=>el.classList.add('is-visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -50px 0px'});
+  revealItems.forEach(el=>revealObs.observe(el));
+
+  /* ---------- Count up + gauge fill ---------- */
+  function countUp(el){
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.dec || 0);
+    const duration = 1800;
+    const start = performance.now();
+    function step(now){
+      const p = Math.min((now-start)/duration, 1);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = target * eased;
+      let text = val.toFixed(dec);
+      if(dec===0 && target > 1000) text = Math.round(val).toLocaleString('id-ID');
+      el.childNodes[0].nodeValue = text;
+      if(p < 1) requestAnimationFrame(step);
+      else el.childNodes[0].nodeValue = target.toLocaleString('id-ID', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+    }
+    requestAnimationFrame(step);
+  }
+
+  const statObs = new IntersectionObserver((entries,observer)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const num = entry.target.querySelector('.stat__num');
+        const gauge = entry.target.querySelector('.gauge__fill');
+        if(num) countUp(num);
+        if(gauge){
+          const target = parseFloat(gauge.dataset.target);
+          const max = 100;
+          const pct = Math.min(target / max, 1);
+          const offset = 283 - (283 * pct);
+          setTimeout(()=>gauge.style.strokeDashoffset = offset, 300);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.stat').forEach(s=>statObs.observe(s));
+
+  /* ---------- To top button ---------- */
+  const toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', ()=>{
+    toTop.classList.toggle('visible', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Lightbox ---------- */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const lbClose = document.getElementById('lbClose');
+  function openLb(src, cap){
+    lbImg.src = src;
+    lbCap.textContent = cap;
+    lb.classList.add('open');
+  }
+  lbClose.addEventListener('click', ()=>lb.classList.remove('open'));
+  lb.addEventListener('click', e=>{
+    if(e.target===lb) lb.classList.remove('open');
+  });
+  document.querySelectorAll('.figure').forEach(fig=>{
+    fig.style.cursor = 'pointer';
+    fig.addEventListener('click', ()=>{
+      const cap = fig.querySelector('figcaption').textContent;
+      const img = fig.querySelector('img');
+      const src = img ? img.src : '';
+      openLb(src, cap);
+    });
+  });
+
+  /* ---------- Chart defaults ---------- */
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.scale.grid.color = 'rgba(148,163,184,0.08)';
+  Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(5,8,15,0.95)';
+  Chart.defaults.plugins.tooltip.borderColor = 'rgba(245,158,11,0.4)';
+  Chart.defaults.plugins.tooltip.borderWidth = 1;
+  Chart.defaults.plugins.tooltip.padding = 12;
+  Chart.defaults.plugins.tooltip.cornerRadius = 2;
+
+  const labels = ['0%', '3%', '5%', '7%'];
+
+  /* Boiler efficiency */
+  new Chart(document.getElementById('chartBoiler'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[{
+        label:'Efisiensi Boiler (%)',
+        data:[93.44, 93.41, 93.39, 93.37],
+        backgroundColor:['#3b82f6','#22c55e','#f59e0b','#ef4444'],
+        borderColor:'rgba(255,255,255,0.1)',
+        borderWidth:1,
+        borderRadius:2
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{min:93.2, max:93.5, grid:{color:'rgba(148,163,184,0.08)'}}}
+    }
+  });
+
+  /* NPHR */
+  new Chart(document.getElementById('chartNphr'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:'NPHR (kJ/kWh)',
+        data:[9144, 9142, 9140, 9138],
+        borderColor:'#f59e0b',
+        backgroundColor:'rgba(245,158,11,0.08)',
+        borderWidth:3,
+        tension:0.4,
+        fill:true,
+        pointBackgroundColor:'#000',
+        pointBorderColor:'#f59e0b',
+        pointBorderWidth:2,
+        pointRadius:5
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* Siklus */
+  new Chart(document.getElementById('chartSiklus'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:'η Siklus (%)',
+        data:[42.1341, 42.1568, 42.1751, 42.1933],
+        borderColor:'#22c55e',
+        backgroundColor:'rgba(34,197,94,0.08)',
+        borderWidth:3,
+        tension:0.3,
+        fill:true,
+        pointBackgroundColor:'#000',
+        pointBorderColor:'#22c55e',
+        pointBorderWidth:2,
+        pointRadius:5
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* CO2 */
+  new Chart(document.getElementById('chartCo2'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[{
+        label:'CO₂ (kg/s)',
+        data:[77.7830, 75.8916, 74.5860, 73.3306],
+        backgroundColor:['#3b82f6','#22c55e','#f59e0b','#ef4444'],
+        borderRadius:2
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* Reduksi */
+  new Chart(document.getElementById('chartReduksi'), {
+    type:'bar',
+    data:{
+      labels:['3%','5%','7%'],
+      datasets:[{
+        label:'Reduksi CO₂ (%)',
+        data:[2.43, 4.11, 5.72],
+        backgroundColor:['#22c55e','#f59e0b','#ef4444'],
+        borderRadius:2
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* SO2 */
+  new Chart(document.getElementById('chartSo2'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:'SO₂ (kg/s)',
+        data:[0.09294, 0.09264, 0.09241, 0.09224],
+        borderColor:'#ef4444',
+        backgroundColor:'rgba(239,68,68,0.08)',
+        borderWidth:3,
+        tension:0.3,
+        fill:true,
+        pointRadius:5,
+        pointBackgroundColor:'#000',
+        pointBorderColor:'#ef4444'
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* Fuel */
+  new Chart(document.getElementById('chartFuel'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'Batubara (kg/s)', data:[46.47, 45.34, 44.56, 43.81], backgroundColor:'#3b82f6'},
+        {label:'Sawdust (kg/s)', data:[0, 1.40, 2.35, 3.30], backgroundColor:'#22c55e'}
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      scales:{x:{stacked:true}, y:{stacked:true}},
+      plugins:{legend:{labels:{color:'#e2e8f0'}}}
+    }
+  });
+
+  /* Skor */
+  new Chart(document.getElementById('chartSkor'), {
+    type:'bar',
+    data:{
+      labels:['3%','5%','7%'],
+      datasets:[{
+        label:'Skor Optimasi',
+        data:[3.20, 3.50, 4.05],
+        backgroundColor:['#22c55e','#f59e0b','#ef4444'],
+        borderRadius:2
+      }]
+    },
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+  });
+
+  /* ---------- T-s Diagram ---------- */
+  const tsData = {
+    0:{label:'Baseline 0%', color:'#3b82f6', data:[
+      {s:0.45, t:33, label:'1 · Condensate pump inlet'},
+      {s:1.85, t:145, label:'2 · Feedwater after LPHs'},
+      {s:3.10, t:340, label:'3 · Economizer / Drum'},
+      {s:6.72, t:542, label:'4 · HP turbine inlet'},
+      {s:6.92, t:330, label:'5 · HP turbine outlet / Reheater inlet'},
+      {s:7.12, t:541, label:'6 · IP turbine inlet'},
+      {s:7.32, t:33, label:'7 · LP turbine outlet'}
+    ]},
+    3:{label:'Co-firing 3%', color:'#22c55e', data:[
+      {s:0.46, t:33.1, label:'1 · Condensate pump inlet'},
+      {s:1.86, t:145.2, label:'2 · Feedwater after LPHs'},
+      {s:3.11, t:340.2, label:'3 · Economizer / Drum'},
+      {s:6.73, t:541.8, label:'4 · HP turbine inlet'},
+      {s:6.93, t:330.3, label:'5 · HP turbine outlet / Reheater inlet'},
+      {s:7.13, t:540.9, label:'6 · IP turbine inlet'},
+      {s:7.33, t:33.2, label:'7 · LP turbine outlet'}
+    ]},
+    5:{label:'Co-firing 5%', color:'#f59e0b', data:[
+      {s:0.47, t:33.2, label:'1 · Condensate pump inlet'},
+      {s:1.87, t:145.4, label:'2 · Feedwater after LPHs'},
+      {s:3.12, t:340.4, label:'3 · Economizer / Drum'},
+      {s:6.74, t:541.6, label:'4 · HP turbine inlet'},
+      {s:6.94, t:330.6, label:'5 · HP turbine outlet / Reheater inlet'},
+      {s:7.14, t:540.7, label:'6 · IP turbine inlet'},
+      {s:7.34, t:33.3, label:'7 · LP turbine outlet'}
+    ]},
+    7:{label:'Co-firing 7%', color:'#ef4444', data:[
+      {s:0.48, t:33.3, label:'1 · Condensate pump inlet'},
+      {s:1.88, t:145.6, label:'2 · Feedwater after LPHs'},
+      {s:3.13, t:340.6, label:'3 · Economizer / Drum'},
+      {s:6.75, t:541.4, label:'4 · HP turbine inlet'},
+      {s:6.95, t:330.9, label:'5 · HP turbine outlet / Reheater inlet'},
+      {s:7.15, t:540.5, label:'6 · IP turbine inlet'},
+      {s:7.35, t:33.4, label:'7 · LP turbine outlet'}
+    ]}
+  };
+
+  let tsChart = null;
+  const tsCanvas = document.getElementById('chartTs');
+  const tsTitle = document.getElementById('tsTitle');
+
+  function buildTsDatasets(vars){
+    return vars.map(v=>{
+      const d = tsData[v];
+      return {
+        label:d.label,
+        data:d.data.map(p=>({x:p.s, y:p.t, label:p.label})),
+        borderColor:d.color,
+        backgroundColor:d.color,
+        borderWidth:3,
+        tension:0.1,
+        pointRadius:6,
+        pointHoverRadius:10,
+        pointBackgroundColor:'#000',
+        pointBorderWidth:2,
+        showLine:true
+      };
+    });
+  }
+
+  function renderTs(varKey){
+    const vars = varKey==='all' ? [0,3,5,7] : [parseInt(varKey)];
+    const titleMap = {
+      0:'Diagram T-s — Variasi Baseline (100% Batubara)',
+      3:'Diagram T-s — Variasi Co-firing 3% Sawdust',
+      5:'Diagram T-s — Variasi Co-firing 5% Sawdust',
+      7:'Diagram T-s — Variasi Co-firing 7% Sawdust',
+      all:'Diagram T-s — Overlay 4 Variasi'
+    };
+    tsTitle.textContent = titleMap[varKey];
+
+    if(tsChart) tsChart.destroy();
+
+    tsChart = new Chart(tsCanvas, {
+      type:'scatter',
+      data:{datasets:buildTsDatasets(vars)},
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+          legend:{display:varKey==='all', labels:{color:'#e2e8f0'}},
+          tooltip:{
+            callbacks:{
+              label:ctx=>{
+                const p = ctx.raw;
+                return `${p.label}  |  T=${p.y}°C, s=${p.x} kJ/kg·K`;
+              }
+            }
+          }
+        },
+        scales:{
+          x:{
+            type:'linear',
+            title:{display:true, text:'Entropi s (kJ/kg·K)', color:'#94a3b8'},
+            min:0, max:8.5,
+            grid:{color:'rgba(148,163,184,0.08)'}
+          },
+          y:{
+            type:'linear',
+            title:{display:true, text:'Temperatur T (°C)', color:'#94a3b8'},
+            min:0, max:600,
+            grid:{color:'rgba(148,163,184,0.08)'}
+          }
+        }
+      }
+    });
+  }
+
+  // initial
+  renderTs('0');
+
+  document.querySelectorAll('.ts-btn, .ts-thumb').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const v = btn.dataset.var;
+      document.querySelectorAll('.ts-btn, .ts-thumb').forEach(b=>b.classList.remove('is-active'));
+      document.querySelectorAll(`[data-var="${v}"]`).forEach(b=>b.classList.add('is-active'));
+      renderTs(v);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
